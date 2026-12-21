@@ -606,3 +606,56 @@ body:has(dialog[open]) { overflow: hidden; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Identidad visual y alcance comercial */
+:root { --brand-gold: #ebc86e; }
+.logo { flex: none; letter-spacing: normal; }
+.logo img { width: 112px; height: auto; object-fit: contain; }
+.footer-row .logo img { width: 94px; height: auto; }
+.glimpse-head .mini-logo { width: 44px; height: auto; margin-right: .55rem; }
+.hero-label { display: block; color: var(--brand-gold); font-size: .88rem; font-weight: 750; letter-spacing: .065em; margin-bottom: 1.1rem; }
+.hero-copy h1 { font-size: clamp(2.7rem, 4.35vw, 4.18rem); line-height: 1.1; letter-spacing: -.05em; text-wrap: balance; }
+.hero-copy em { color: var(--brand-gold); white-space: normal; }
+.hero-copy p { margin: 1.35rem 0 0; max-width: 34rem; }
+.hero-copy p strong { color: white; }
+.hero-copy .hero-promise { font-size: 1.01rem; font-weight: 600; color: #e3eafb; margin: 1rem 0 1.7rem; }
+.products { gap: 1.5rem; margin: 0 0 2rem; }
+.products .product { display: flex; flex-direction: column; gap: 0; min-width: 0; padding: clamp(1.55rem, 3vw, 2.55rem); border: 1px solid #dde4ef; border-top: 4px solid var(--primary); border-radius: 16px; box-shadow: 0 12px 30px #1019340c; background: linear-gradient(145deg,#f7f9ff,#fff 70%); }
+.products .analytical { border-top-color: #c49a38; background: linear-gradient(145deg,#fffbf1,#fff 70%); }
+.product-top { display: flex; align-items: center; gap: .85rem; margin-bottom: 1.4rem; }
+.products .product-top .ico { margin: 0; background: var(--night); }
+.products .product-top .ico img { filter: brightness(0) invert(1); }
+.products .analytical .ico img { filter: brightness(0) saturate(100%) invert(86%) sepia(40%) saturate(551%) hue-rotate(349deg); }
+.product-label, .tier-title { color: var(--primary); font-size: .77rem; font-weight: 760; text-transform: uppercase; letter-spacing: .07em; }
+.analytical .product-label { color: #8b6518; }
+.products h3 { font-size: clamp(1.5rem, 2.15vw, 1.95rem); margin-bottom: .85rem; }
+.products p { margin-bottom: 1.45rem; }
+.products p strong { color: var(--text); }
+.products ul { list-style: none; padding: 1.25rem 0 0; margin-top: auto; border-top: 1px solid var(--rule); display: grid; gap: .85rem; color: var(--muted); }
+.products li { display: flex; gap: .75rem; line-height: 1.5; }
+.products li::before { content: '✓'; flex: none; font-weight: 780; color: #16715b; }
+.plan { background: #f8f9fc; border-color: #dce2ed; }
+.plan .tier { position: relative; justify-content: flex-start; flex-wrap: wrap; gap: .3rem; }
+.plan .tier-title { background: none; padding: 0; border-radius: 0; font-size: .75rem; color: #52637d; letter-spacing: .07em; }
+.plan:nth-child(2) .tier-title { color: var(--primary); }
+.plan li::before { width: 1rem; height: 1rem; margin-top: .08rem; border: 0; transform: none; content: '✓'; font-weight: 780; color: #16715b; }
+.plan li.limited::before { content: '!'; color: #89620b; border: 1px solid #b78a30; border-radius: 50%; font-size: .72rem; text-align: center; line-height: .93rem; }
+.plan li.excluded::before { content: '—'; color: #60728c; }
+.plan li.limited, .plan li.excluded { color: #53617a; }
+.plan:first-child .plan-link { color: white; background: var(--night); border-color: var(--night); }
+.plan:first-child .plan-link:hover { background: #28385e; }
+.plan.emphasis { background: var(--night); border-color: #c7a14c; box-shadow: 0 12px 30px #10193418; }
+.plan.emphasis .tier-title, .plan.emphasis .price strong, .plan.emphasis li::before { color: var(--brand-gold); }
+.plan.emphasis .recommendation { font-size: .69rem; text-transform: uppercase; letter-spacing: .035em; background: var(--brand-gold); color: var(--night); padding: .25rem .5rem; }
+.plan.emphasis .button { background: var(--brand-gold); border-color: var(--brand-gold); }
+.plan.emphasis .button:hover { background: #f5d993; }
+@media (min-width:931px) { .plan .tier { min-height: 2.9rem; align-content: flex-start; } }
+@media (max-width:930px) { .hero-copy h1 { font-size: clamp(2.25rem, 4.5vw, 3.35rem); } .plan.emphasis .tier-title { margin-right: .4rem; } }
+@media (max-width:735px) {
+  .logo img { width: 95px; }
+  .hero-copy h1 { font-size: clamp(2.45rem, 8.6vw, 3.7rem); }
+  .hero-label { font-size: .76rem; letter-spacing: .04em; }
+  .hero-copy .hero-promise { font-size: .98rem; }
+  .products { gap: 1.2rem; margin-top: 0; }
+}
+@media (max-width:374px) { .logo img { width: 82px; } .hero-copy h1 { font-size: 2.2rem; } }
