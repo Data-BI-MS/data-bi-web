@@ -204,7 +204,7 @@ function series(group) {
   },[0,0]));
   return [...history,[summary(group).sales,target(group).sales]];
 }
-// The same numbers drive the overview, the report, the example replies and the charts.
+// The same numbers drive the report, the example replies and the charts.
 function plot(id,group) {
   const pairs = series(group);
   const cap = Math.ceil(Math.max(...pairs.flat()) / 15000000) * 15000000;
@@ -227,18 +227,6 @@ function plot(id,group) {
     col.innerHTML = '<i style="height:'+(100*rev/cap)+'%"></i><i style="height:'+(100*goal/cap)+'%"></i><span>'+months[i]+'</span><small>Ventas '+abr(rev)+'<br>Meta '+abr(goal)+'</small>';
     chart.append(col);
   });
-}
-function overview() {
-  const data = summary(-1);
-  const goal = target(-1);
-  setText('hero-sales',cash(data.sales));
-  const gap = data.sales/goal.sales-1;
-  setText('hero-delta',(gap>0?'+':'')+pct(gap));
-  byId('hero-delta').classList.toggle('negative',gap<0);
-  setText('hero-finding',data.sales>goal.sales?'Superaste la meta de ventas.':data.sales===goal.sales?'Alcanzaste la meta de ventas.':'Las ventas están por debajo de la meta.');
-  const short = goal.profit - data.profit;
-  setText('hero-profit', short>0 ? 'Faltan '+wordCash(short)+' para la meta de utilidad bruta.' : short===0 ? 'También se cumplió la meta de utilidad bruta.' : 'La utilidad bruta supera su meta en '+wordCash(-short)+'.');
-  plot('hero-chart',-1);
 }
 function dashboard() {
   const now = summary(selection);
@@ -297,7 +285,6 @@ document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click'
 }));
 function updateAnalysis() {
   answer();
-  overview();
   dashboard();
 }
 const hint = byId('erp-note').textContent;
