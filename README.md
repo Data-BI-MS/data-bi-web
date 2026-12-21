@@ -13,7 +13,7 @@ git switch -c mejora/portada
 python -m http.server 8080 --bind 127.0.0.1 --directory public
 ```
 
-Abre [la copia local](http://127.0.0.1:8080). La terminal queda ocupada por el servidor. En otra terminal abre la misma carpeta del proyecto. Si usas [Gemini CLI](https://geminicli.com/), ejecuta `gemini` desde esa carpeta con tu propia cuenta. Un ejemplo de solicitud es el siguiente.
+Abre [la copia local](http://127.0.0.1:8080). La terminal queda ocupada por el servidor. En otra terminal abre la misma carpeta del proyecto. Si usas [Gemini CLI](https://geminicli.com/), ejecuta `gemini` desde esa carpeta con tu propia cuenta. Si aún no tienes instalado el comando, puedes iniciarlo con `npx @google/gemini-cli`. Un ejemplo de solicitud es el siguiente.
 
 > Lee GEMINI.md. Mejora la legibilidad del título en móviles sin cambiar el texto ni los precios. Enséñame las diferencias y ejecuta las comprobaciones. Deja los cambios en mi rama para que yo los revise.
 
@@ -44,8 +44,12 @@ En GitHub abre un pull request hacia `main`, describe lo que cambió y adjunta l
 3. Prueba los filtros de presupuesto y la guía para el asistente.
 4. Elige un plan y comprueba que el contacto prepare un borrador en la aplicación de correo. No hace falta enviarlo.
 
-## Publicación
+## Despliegue y vistas previas
 
-Se sirve únicamente la carpeta `public/`. Los archivos de esa carpeta son el código fuente y el resultado final. No necesitan compilación. El comando de comprobación es `node scripts/check.mjs`.
+- [data-bi.app](https://data-bi.app) es el sitio comercial alojado en Sites. Mientras dure la prueba, los cambios en GitHub no modifican este dominio.
+- [data-bi-web.pages.dev](https://data-bi-web.pages.dev) es la copia de prueba de Cloudflare Pages. Cada cambio en `main` actualiza esa copia después de pasar las comprobaciones.
+- Para probar un cambio, sube tu rama a GitHub. Busca el enlace de Cloudflare Pages en las verificaciones del commit o del pull request. Revisa el resultado en móvil y escritorio antes de integrar el cambio en `main`. No hace falta entrar a la cuenta de Cloudflare para abrir la vista previa.
 
-Cuando esté activa la integración con Cloudflare Pages, usa `main` para producción del proyecto de Pages y las otras ramas para vistas previas. Cada vista previa puede ser accesible por enlace. Usa solo datos ficticios. La conexión del dominio principal se administra aparte. Mientras el dominio apunte a Sites, los cambios de GitHub no se publicarán automáticamente en data-bi.app.
+Cloudflare ejecuta `node scripts/check.mjs` desde la raíz y publica únicamente `public/`. El sitio no requiere compilación. Al publicar archivos nuevos, conserva las licencias de los recursos.
+
+Las URL de prueba son públicas aunque el repositorio sea privado. `public/_headers` pide a los buscadores que omitan las direcciones de `pages.dev`. Esa directiva no restringe el acceso. Usa solo datos ficticios y no añadas credenciales ni información de clientes a la carpeta pública.
