@@ -878,3 +878,56 @@ body:has(dialog[open]) { overflow: hidden; }
  #analitica .kpis>div,#analitica .visuals figure,#analitica .matrix { padding:.65rem; }
 }
 @media(max-width:374px) { .header-row .button {font-size:.69rem;padding-inline:.35rem;} .site-header .logo img {width:40px;} .site-header .logo .brand-name{font-size:.8rem;} }
+
+/* Identidad corporativa de las demostraciones: azul noche, oro y verde. */
+#recorrido { --night:#111827; --primary:#24354c; --text:#111827; --muted:#465365; background:#f6f7f8; }
+#recorrido .eyebrow { color:#886515; }
+#recorrido .workbench b { background:#111827; color:#dfbc5f; }
+#recorrido .console,#recorrido .chat { border-color:#dce1e4; box-shadow:0 4px 12px #1118270a; }
+#recorrido .console-head { background:#111827; border-color:#111827; }
+#recorrido .console-head strong { color:#f0d48c; }
+#recorrido .console-head strong::before { background:#dfbc5f; }
+#recorrido .console-head > span { color:#d5dbe5; }
+#recorrido .views button { color:#d5dbe5; }
+#recorrido .views button[aria-pressed=true] { color:#dfbc5f; box-shadow:inset 0 -3px #dfbc5f; }
+#recorrido .chat-head { border-color:#e3e6e8; }
+#recorrido .chat-head strong { color:#111827; }
+#recorrido .reply .ico { background:#111827; }
+#recorrido .reply .ico img,#recorrido .console-head img { filter:brightness(0) saturate(100%) invert(86%) sepia(40%) saturate(551%) hue-rotate(349deg); }
+#recorrido #new-sale { color:#087e5d; }
+#recorrido #new-sale span { background:#087e5d; }
+#recorrido .data-table thead th { color:#24354c; background:#f4f5f6; }
+#recorrido .data-table tbody tr:hover { background:#faf5e8; }
+#recorrido .data-table button img,#recorrido .reset img { filter:none; }
+#recorrido .search:focus-within { box-shadow:0 0 0 2px #b08b37; }
+#recorrido #question { background:#f3efe3; }
+#recorrido .inline,#recorrido #chat-note a { color:#087e5d; }
+#recorrido :focus-visible { outline-color:#087e5d; }
+#sale-dialog { --primary:#087e5d; --night:#111827; }
+#sale-dialog h2,#sale-dialog label { color:#24354c; }
+#sale-dialog .save { background:#087e5d; border-color:#087e5d; }
+#sale-dialog :focus-visible { outline-color:#087e5d; }
+#guide .ink { background:#111827; color:#dfbc5f; }
+#guide .ink img { filter:brightness(0) saturate(100%) invert(86%) sepia(40%) saturate(551%) hue-rotate(349deg); }
+#analitica { --night:#111827; --primary:#24354c; --text:#111827; --muted:#465365; --hero-copy:#d5dbe5; }
+#analitica .dashboard { background:#f5f6f7; }
+#analitica .kpis>div,#analitica .visuals figure,#analitica .matrix { border-color:#e1e4e6; }
+#analitica #filters { background:#eceef0; }
+#analitica #filters button { color:#37465a; }
+#analitica #filters button[aria-pressed=true] { background:#111827; color:#f4e3b8; }
+#analitica #filters button[aria-pressed=false]:hover { background:#fff; }
+#analitica .pair i { background:linear-gradient(#34475d,#111827); }
+#analitica .pair i+i { background:#dfbc5f; }
+#analitica .key span::before { background:#24354c; }
+#analitica .key span+span::before { background:#dfbc5f; border:1px solid #a78635; }
+#analitica .pair small { background:#111827; }
+#analitica .compare-line i { background:#e8eaec; }
+#analitica .compare-line em.under { background:#c9a34d; }
+#analitica .compare-line em:not(.under) { background:#087e5d; }
+#analitica .compare-line:hover,#analitica .compare-line[aria-pressed=true] { background:#f6f1e4; }
+#analitica .compare-line b { background:#111827; }
+#analitica .tick { border-color:#d9dee2; }
+#analitica .matrix thead th { background:#f1f2f3; color:#24354c; }
+#analitica #finding { border-color:#c9a34d; }
+#analitica .above { color:#087e5d; }
+#analitica :focus-visible { outline-color:#9b7726; }
