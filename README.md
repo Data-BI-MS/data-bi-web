@@ -1,2 +1,51 @@
-# data-bi-web
-Sitio comercial de Data BI en data-bi.app. Demo interactiva de ERP, analítica y presupuesto.
+# Data BI · sitio comercial
+
+[Página pública](https://data-bi.app/) · Versión inicial tomada de la publicación 5 de Sites. El sitio es estático, con HTML, CSS y JavaScript. No necesita paquetes, cuentas del ERP ni credenciales de producción.
+
+## Trabajar en una mejora
+
+Con acceso al repositorio, instala Git y Python 3 y abre una terminal. Para las comprobaciones automáticas usa Node.js 20 o superior.
+
+```sh
+git clone https://github.com/Data-BI-MS/data-bi-web.git
+cd data-bi-web
+git switch -c mejora/portada
+python -m http.server 8080 --bind 127.0.0.1 --directory public
+```
+
+Abre [la copia local](http://127.0.0.1:8080). La terminal queda ocupada por el servidor. En otra terminal abre la misma carpeta del proyecto. Si usas [Gemini CLI](https://geminicli.com/), ejecuta `gemini` desde esa carpeta con tu propia cuenta. Un ejemplo de solicitud es el siguiente.
+
+> Lee GEMINI.md. Mejora la legibilidad del título en móviles sin cambiar el texto ni los precios. Enséñame las diferencias y ejecuta las comprobaciones. Deja los cambios en mi rama para que yo los revise.
+
+Revisa los cambios y la demo antes de compartirlos. Si seguiste el ejemplo y solo cambió la hoja de estilos, usa estos comandos.
+
+```sh
+node scripts/check.mjs
+git status --short
+git diff
+git add public/style.css
+git commit -m "Mejora la legibilidad de la portada en móviles"
+git push -u origin mejora/portada
+```
+
+En GitHub abre un pull request hacia `main`, describe lo que cambió y adjunta la vista previa o capturas. Para otra mejora, actualiza tu rama principal con `git switch main` y `git pull --ff-only`, y crea otra rama. Evita publicar cambios sin revisar directamente en `main`.
+
+## Qué editar
+
+- `public/index.html` contiene la estructura, los textos, los planes y el contacto.
+- `public/style.css` controla la presentación y el diseño adaptable.
+- `public/demo.js` controla la demo, los filtros, la guía de IA y el borrador de correo.
+- `public/assets/` contiene imágenes, fuentes y sus licencias.
+
+## Comprobación manual
+
+1. En móvil y escritorio, revisa que el menú, los botones y los enlaces de sección funcionen.
+2. En la demo crea una venta ficticia, revisa su efecto sobre las cifras y restablece los datos.
+3. Prueba los filtros de presupuesto y la guía para el asistente.
+4. Elige un plan y comprueba que el contacto prepare un borrador en la aplicación de correo. No hace falta enviarlo.
+
+## Publicación
+
+Se sirve únicamente la carpeta `public/`. Los archivos de esa carpeta son el código fuente y el resultado final. No necesitan compilación. El comando de comprobación es `node scripts/check.mjs`.
+
+Cuando esté activa la integración con Cloudflare Pages, usa `main` para producción del proyecto de Pages y las otras ramas para vistas previas. Cada vista previa puede ser accesible por enlace. Usa solo datos ficticios. La conexión del dominio principal se administra aparte. Mientras el dominio apunte a Sites, los cambios de GitHub no se publicarán automáticamente en data-bi.app.
