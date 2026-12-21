@@ -46,8 +46,8 @@ En GitHub abre un pull request hacia `main`, describe lo que cambió y adjunta l
 
 ## Despliegue y vistas previas
 
-- [data-bi.app](https://data-bi.app) es el sitio comercial alojado en Sites. Mientras dure la prueba, los cambios en GitHub no modifican este dominio.
-- [data-bi-web.pages.dev](https://data-bi-web.pages.dev) es la copia de prueba de Cloudflare Pages. Cada cambio en `main` actualiza esa copia después de pasar las comprobaciones.
+- [data-bi.app](https://data-bi.app) es el sitio de producción. El proyecto `data-bi-web` de Cloudflare Pages lo publica desde `main`. Cada cambio que llega a esa rama inicia un despliegue automático. Revisa la vista previa antes de integrar cambios.
+- [data-bi-web.pages.dev](https://data-bi-web.pages.dev) es la dirección de Cloudflare del mismo despliegue de producción. Para ensayar cambios usa una rama independiente.
 - Para probar un cambio, sube tu rama a GitHub. Busca el enlace de Cloudflare Pages en las verificaciones del commit o del pull request. Revisa el resultado en móvil y escritorio antes de integrar el cambio en `main`. No hace falta entrar a la cuenta de Cloudflare para abrir la vista previa.
 
 Cloudflare ejecuta `node scripts/check.mjs` desde la raíz y publica únicamente `public/`. El sitio no requiere compilación. Al publicar archivos nuevos, conserva las licencias de los recursos.
