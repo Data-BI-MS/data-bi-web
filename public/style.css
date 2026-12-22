@@ -1232,3 +1232,32 @@ body:has(#hero-motion:checked) :is(.products,.site-header)::after {animation:non
 @keyframes dbi-object-pulse {0%,100%{opacity:.75;}50%{opacity:1;}}
 @keyframes dbi-object-rotate {to{rotate:360deg;}}
 @keyframes dbi-object-bars {0%,100%{scale:1 1;}50%{scale:1 .78;}}
+
+/* Planes acumulativos: cada nivel muestra solo lo que añade al anterior. */
+#planes .intro {max-width:760px;margin-bottom:clamp(2rem,4vw,3rem);}
+#planes .plan {padding:clamp(1.35rem,2.5vw,2rem);grid-row:auto;grid-template-rows:none;row-gap:0;}
+#planes .plan h3 {margin-top:0;}
+#planes .plan > p {margin-top:.4rem;}
+#planes .plan .price {margin:1.35rem 0 .9rem;}
+#planes .plan .price span {text-transform:uppercase;font-size:.72rem;font-weight:650;letter-spacing:.035em;}
+#planes .plan.emphasis .price span {color:#dfbc5f;}
+#planes .plan .plan-link {margin:0;align-self:stretch;width:100%;}
+#planes .plan-details {padding-top:1.1rem;}
+#planes .plan .compare-features {border:0;padding:0;gap:.65rem;}
+#planes .plan .compare-features li {border:0;padding:0;min-height:0;line-height:1.5;}
+#planes .compare-features li div {display:block;}
+#planes .compare-features li strong,#planes .compare-features li span {display:inline;font-size:.92rem;}
+#planes .plan .plan-includes {display:flex;align-items:flex-start;gap:.45rem;line-height:1.4;font-size:.85rem;font-weight:650;color:#24354c;background:#e8edf3;border:1px solid #dce3eb;border-radius:8px;padding:.75rem;margin:0 0 .9rem;}
+#planes .plan-includes span {color:#896513;flex:none;}
+#planes .plan.emphasis .plan-includes {color:#fff;background:#ffffff0e;border-color:#dfbc5f60;}
+#planes .plan.emphasis .plan-includes span {color:#dfbc5f;}
+#planes .plan.emphasis .recommendation {background:#dfbc5f;color:#111827;border-radius:20px;font-weight:720;letter-spacing:.035em;text-transform:uppercase;}
+#planes .price-note {text-align:center;max-width:760px;line-height:1.55;}
+#planes .price-note strong {color:#111827;}
+@media(min-width:931px) {
+  @supports(grid-template-rows:subgrid) {
+   #planes .plan {display:grid;grid-row:span 5;grid-template-rows:subgrid;}
+   #planes .plan .plan-link {align-self:stretch;}
+  }
+}
+@media(max-width:930px) {#planes .plan {display:flex;}}
