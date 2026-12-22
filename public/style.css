@@ -1261,3 +1261,24 @@ body:has(#hero-motion:checked) :is(.products,.site-header)::after {animation:non
   }
 }
 @media(max-width:930px) {#planes .plan {display:flex;}}
+
+/* Formulario comercial de envío directo, con datos mínimos de contacto. */
+#contact-form {min-width:0;}
+#contact-form .contact-form-intro {margin:0 0 1.15rem;color:#e1e7f0;font-size:.94rem;}
+#contact-form .contact-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.95rem 1rem;}
+#contact-form :is(input:not([type=checkbox]),select,textarea) {width:100%;min-width:0;display:block;border:1px solid #bcc5dd;border-radius:8px;background:#fff;color:#111827;padding:.8rem .9rem;font-size:.94rem;line-height:1.45;transition:border-color .2s,box-shadow .2s;}
+#contact-form select {padding-right:2.7rem;}
+#contact-form input::placeholder,#contact-form textarea::placeholder {color:#657184;}
+#contact-form input:focus {box-shadow:0 0 0 3px #dfbc5f38;}
+#contact-form label {font-size:.92rem;margin-bottom:.4rem;}
+#contact-form label > span {color:#cbd5e1;}
+#contact-form .contact-hint {font-size:.8rem;color:#cbd5e1;margin:.65rem 0 1.15rem;}
+#contact-form .contact-consent {display:flex;align-items:flex-start;gap:.65rem;margin:.95rem 0 1.15rem;line-height:1.5;font-size:.83rem;}
+#contact-form .contact-consent input {accent-color:#dfbc5f;width:17px;height:17px;flex:none;margin-top:3px;}
+#contact-form .contact-trap {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+#contact-form #contact-verification:not(:empty) {margin-bottom:.8rem;}
+#contact-form #contact-submit {width:100%;min-height:3rem;}
+#contact-form #contact-submit:disabled {opacity:.65;cursor:not-allowed;box-shadow:none;}
+#contact-form #mail-status[data-state=success] {color:#d4f4d9;border-left:3px solid #80d79a;padding:.55rem .7rem;background:#0d502737;border-radius:3px;}
+#contact-form #mail-status[data-state=error] {color:#ffe7bc;border-left:3px solid #dfbc5f;padding:.55rem .7rem;}
+@media(max-width:600px) {#contact-form .contact-fields {grid-template-columns:1fr;}}
