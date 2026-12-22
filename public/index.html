@@ -3,15 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Organiza ventas, compras o inventario a tu ritmo. ERP, analítica con Power BI y asistentes de IA a la medida de tu empresa. Atención desde Barranquilla, Colombia.">
+  <meta name="description" content="Soluciones de gestión empresarial ERP, analítica financiera con Power BI e inteligencia artificial. Implementación progresiva y acompañamiento experto desde Barranquilla, Colombia.">
   <meta name="robots" content="index,follow">
   <meta property="og:locale" content="es_CO">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Data BI">
-  <meta property="og:title" content="Data BI · Empieza por un proceso. Crece a tu ritmo.">
-  <meta property="og:description" content="ERP, Power BI e IA a la medida de tu empresa. Prueba la demo de ventas y presupuesto. Acompañamiento experto desde Barranquilla.">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <meta name="theme-color" content="#101934">
+  <link rel="canonical" href="https://data-bi.app/">
+  <meta property="og:url" content="https://data-bi.app/">
+  <meta property="og:image" content="https://data-bi.app/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Data BI: gestión empresarial, Power BI e inteligencia artificial">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="DATA BI · Gestión empresarial e inteligencia de negocios">
+  <meta property="og:description" content="ERP, Power BI e IA a la medida de su empresa. Explore la demo de ventas y presupuesto. Acompañamiento experto desde Barranquilla.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon-dbi.svg">
+  <meta name="theme-color" content="#111827">
   <title>Data BI · ERP, Power BI e IA para empresas en Barranquilla y Colombia</title>
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,49 +29,60 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="logo" href="#inicio" aria-label="Data BI, inicio"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>data-bi<span>.</span></a>
+      <a class="logo" href="#inicio" aria-label="Data BI, inicio"><img src="assets/data-bi-logo.webp" alt="" width="120" height="61"><span class="brand-name">DATA BI</span></a>
       <nav id="nav" aria-label="Navegación principal">
         <a href="#soluciones">Soluciones</a>
         <a href="#recorrido">Demo ERP</a>
-        <a href="#analitica">Power BI</a>
+        <a href="#analitica">Tablero</a>
         <a href="#planes">Planes</a>
-        <a href="#acompanamiento">Por qué Data BI</a>
+        <a href="#acompanamiento">Por qué elegirnos</a>
       </nav>
-      <a class="button outline" href="#demo">Solicitar una demo</a>
+      <a class="button outline" href="#demo">Solicitar demostración</a>
       <button type="button" class="menu-toggle" aria-controls="nav" aria-expanded="false" aria-label="Menú de navegación"><img alt="" src="assets/menu.svg"></button>
     </div>
   </header>
   <main id="contenido">
     <section class="hero" aria-labelledby="promesa">
+      <input class="hero-motion-toggle" type="checkbox" id="hero-motion" aria-label="Pausar animaciones del sitio">
+      <div class="hero-atmosphere" aria-hidden="true">
+        <div class="hero-gridlines"></div>
+        <div class="data-orbit data-orbit-left"><i></i><i></i><i></i></div>
+        <div class="data-orbit data-orbit-right"><i></i><i></i><i></i></div>
+        <div class="data-rail rail-left"><i></i></div>
+        <div class="data-rail rail-right"><i></i></div>
+      </div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1 id="promesa">Empieza por<br>un proceso.<br><em>Crece a tu ritmo.</em></h1>
-          <p>Cuéntanos qué tarea te quita tiempo. Partimos de los datos que ya tienes y adaptamos el ERP, los reportes y la IA a tu forma de trabajar.</p>
+          <span class="hero-label">Barranquilla, Colombia · Atención remota</span>
+          <h1 id="promesa">Gestión empresarial e inteligencia de negocios <em>a la medida de su empresa.</em></h1>
+          <p>Integre su operación, analice su información y aproveche la inteligencia artificial con nuestro <strong>ERP, Power BI y acompañamiento profesional especializado.</strong></p>
+          <p class="hero-promise">Comience con una necesidad concreta y evolucione a su ritmo.</p>
           <div class="actions">
-            <a href="#recorrido" class="button mint"><span class="play" aria-hidden="true"></span>Probar la demo</a>
-            <a href="#planes" class="button outline">Ver planes</a>
+            <a href="#recorrido" class="button outline">Explorar demo interactiva</a>
+            <a class="button hero-instagram" href="https://www.instagram.com/databi_27/" target="_blank" rel="noopener noreferrer" aria-label="Síganos en Instagram, abre una nueva pestaña"><span class="instagram-icon" aria-hidden="true"></span><span>Síganos en Instagram</span></a>
           </div>
-          <div class="local"><img src="assets/map-pin.svg" alt="">Acompañamiento experto desde Barranquilla</div>
         </div>
-        <figure class="hero-visual" aria-label="Ejemplo de ventas frente al presupuesto">
-          <div class="glimpse">
-            <div class="glimpse-head"><strong><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Resumen comercial</strong><span>Junio · COP</span></div>
-            <div class="glimpse-body">
-              <span>Ventas del mes</span>
-              <div class="big-number"><strong id="hero-sales">$108.000.000</strong><span id="hero-delta">+8 %</span></div>
-              <div id="hero-chart" class="graph"></div>
-              <div class="key"><span>Ventas</span><span>Presupuesto</span></div>
-            </div>
-          </div>
-          <a class="insight" href="#analitica"><span class="ico"><img alt="" src="assets/sparkles.svg"></span><span><strong id="hero-finding">Superaste la meta de ventas.</strong> <span id="hero-profit">Faltan $3 millones para la meta de utilidad bruta.</span></span></a>
-          <figcaption>Ejemplo interactivo con datos ficticios</figcaption>
-        </figure>
+        <div class="hero-mini hero-mini-erp" aria-hidden="true">
+          <div class="mini-heading"><strong><img src="assets/database.svg" alt="">APP DATA BI</strong><span>ERP</span></div>
+          <div class="mini-row"><span>Ventas</span><b>$108 M</b></div>
+          <div class="mini-row"><span>Costos</span><b>$81 M</b></div>
+          <div class="mini-row"><span>Utilidad</span><b>$27 M</b></div>
+          <small>Ejemplo de registro operativo</small>
+        </div>
+        <div class="hero-mini hero-mini-bi" aria-hidden="true">
+          <div class="mini-heading"><strong><img src="assets/chart-column.svg" alt="">POWER BI</strong><span>+8 %</span></div>
+          <small>Ventas frente al presupuesto</small>
+          <b class="mini-total">$108 M</b>
+          <div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div>
+          <small>Indicadores de ejemplo</small>
+        </div>
       </div>
+      <label class="hero-motion-control" for="hero-motion" title="Controlar las animaciones del sitio"><span aria-hidden="true" class="motion-icon"></span><span class="motion-pause">Pausar animaciones</span><span class="motion-play">Reanudar animaciones</span></label>
     </section>
 
     <section class="assistant-strip" aria-label="Asistentes de inteligencia artificial">
       <div class="wrap assistant-inner">
-        <p>Trabaja desde tu asistente de IA</p>
+        <p>Trabaje desde su asistente de IA</p>
         <div class="assistant-brands">
           <span><img alt="" src="assets/openai.svg">ChatGPT</span>
           <span class="claude"><img alt="" src="assets/claude-color.svg">Claude</span>
@@ -75,26 +93,43 @@
     </section>
 
     <section id="soluciones" class="section solutions" aria-labelledby="sol-heading">
+      <div class="future-object future-stack ornament-left" aria-hidden="true"><span class="future-float"><i></i><i></i><i></i><b></b></span></div><div class="future-object future-orbit ornament-right" aria-hidden="true"><span class="future-float"><i></i><i></i><i></i><b></b></span></div>
       <div class="wrap">
-        <span class="eyebrow">Operación y analítica</span>
-        <h2 id="sol-heading">¿Por dónde quieres empezar?</h2>
+        <div class="intro">
+          <span class="eyebrow">Nuestras soluciones</span>
+          <h2 id="sol-heading">Dos productos. Una visión integral.</h2>
+          <p>Gestione su operación y convierta sus datos en decisiones con soluciones que se adaptan a su infraestructura actual.</p>
+        </div>
         <div class="products">
-          <article>
-            <span class="ico"><img src="assets/table-2.svg" alt=""></span>
-            <div><h3>Organiza la operación con el ERP</h3>
-            <p>Registra ventas, compras o inventario con los campos y permisos que necesita tu equipo. Empieza con un solo proceso y genera reportes desde el primer día.</p></div>
+          <article class="product operational">
+            <div class="product-top"><span class="ico"><img src="assets/database.svg" alt=""></span><span class="product-label">Gestión operativa</span></div>
+            <h3>App Data BI (ERP)</h3>
+            <p>Centralice la información de su operación diaria mediante módulos adaptables a los procesos de su empresa: ingresos, gastos, cartera y control administrativo.</p>
+            <ul>
+              <li>Registro estructurado y trazabilidad.</li>
+              <li>Reportes y control operativo.</li>
+              <li>Roles y permisos de usuario.</li>
+              <li>Evolución progresiva de módulos.</li>
+            </ul>
           </article>
-          <article>
-            <span class="ico gold"><img src="assets/chart-column.svg" alt=""></span>
-            <div><h3>Analiza los resultados con Power BI</h3>
-            <p>Si ya tienes los datos, descubre qué productos aportan más utilidad y dónde te alejas del presupuesto. Podemos partir del ERP o de los sistemas que ya usas.</p></div>
+          <article class="product analytical">
+            <div class="product-top"><span class="ico gold"><img src="assets/chart-column.svg" alt=""></span><span class="product-label">Inteligencia de negocios</span></div>
+            <h3>Informes en Power BI</h3>
+            <p>Transforme la información de su empresa en indicadores estratégicos que respalden decisiones fundamentadas en la gerencia y la junta directiva.</p>
+            <ul>
+              <li>Análisis financiero y presupuestal.</li>
+              <li>Rentabilidad por línea de negocio.</li>
+              <li>Consolidación de fuentes de información.</li>
+              <li>Modelos analíticos reutilizables.</li>
+            </ul>
           </article>
         </div>
+        <p class="solution-bridge">Utilice cada solución de forma independiente o intégrelas para conectar su operación con la toma de decisiones estratégicas.</p>
         <nav class="journey" aria-label="Pasos de la demostración de ventas">
-          <strong>Prueba un caso de ventas</strong>
-          <a href="#recorrido"><b>1</b> Registra una venta</a>
-          <a href="#consulta"><b>2</b> Pregúntale a la IA</a>
-          <a href="#analitica"><b>3</b> Revisa el presupuesto</a>
+          <strong>Explore un caso de ventas</strong>
+          <a href="#recorrido"><b>1</b> Registre una venta</a>
+          <a href="#consulta"><b>2</b> Consulte a la IA</a>
+          <a href="#analitica"><b>3</b> Revise el presupuesto</a>
         </nav>
       </div>
     </section>
@@ -104,14 +139,14 @@
         <div class="row-title">
           <div class="intro">
             <span class="eyebrow">Demo interactiva · Ventas de junio</span>
-            <h2 id="demo-heading">¿Lo que más vendes es lo que más te deja?</h2>
-            <p>Registra una venta de ejemplo o elige una pregunta para ver qué puede descubrir tu equipo con los datos del ERP.</p>
+            <h2 id="demo-heading">¿Lo que más vende su empresa es lo que más utilidad genera?</h2>
+            <p>Registre una venta de ejemplo o seleccione una pregunta para descubrir qué puede analizar su equipo con los datos del ERP.</p>
           </div>
           <button type="button" class="reset" id="reset"><img src="assets/rotate-ccw.svg" alt="">Reiniciar demo</button>
         </div>
         <div class="workbench">
           <article class="sale-pane">
-            <h3><b>1</b> Registra una venta</h3>
+            <h3><b>1</b> Registre una venta</h3>
             <div class="console">
               <div class="console-head">
                 <strong>Data Center</strong><span>Comercial</span>
@@ -140,7 +175,7 @@
           </article>
 
           <article class="chat-pane" id="consulta">
-            <h3><b>2</b> Pregúntale a la IA</h3>
+            <h3><b>2</b> Consulte a la IA</h3>
             <div class="chat">
               <div class="chat-head"><strong>Asistente de IA</strong><span>Chat simulado</span></div>
               <div class="conversation" aria-live="polite">
@@ -162,18 +197,19 @@
         </div>
 
         <aside class="memory" id="conocimiento">
-          <div><span class="eyebrow">Knowledge · En todos los planes</span><h3>Explica una vez cómo trabaja tu empresa.</h3></div>
-          <div><p>En este ejemplo, el equipo calcula el margen con ventas sin IVA. Guarda estos criterios, procedimientos y responsabilidades para que tu asistente pueda consultarlos de nuevo.</p>
+          <div><span class="eyebrow">Knowledge · En todos los planes</span><h3>Convierta el conocimiento de su equipo en un recurso empresarial.</h3></div>
+          <div><p>Documente procedimientos, políticas, criterios de análisis y responsabilidades para que sus asistentes de IA puedan consultarlos en futuras tareas. Por ejemplo, el criterio de calcular el margen con ventas sin IVA.</p>
           <button type="button" class="inline" id="start-guide">Preparar mi primer caso</button></div>
         </aside>
       </div>
     </section>
     <section class="section analytics" id="analitica" aria-labelledby="power-title">
+      <div class="future-object future-signal ornament-right" aria-hidden="true"><span class="future-float"><i></i><i></i><i></i><i></i><b></b></span></div>
       <div class="wrap">
         <div class="intro">
-          <span class="eyebrow"><b>3</b> Revisa el presupuesto · Power BI</span>
+          <span class="eyebrow"><b>3</b> Revise el presupuesto · Power BI</span>
           <h2 id="power-title">¿Vender más fue suficiente?</h2>
-          <p>Compara ventas, costos y utilidad con el presupuesto. Filtra por línea de producto para encontrar qué explica la diferencia.</p>
+          <p>Compare ventas, costos y utilidad con el presupuesto. Filtre por línea de producto para identificar qué explica la diferencia.</p>
         </div>
         <div class="dashboard">
           <div class="dash-head">
@@ -200,80 +236,95 @@
           <p id="finding" role="status"></p>
         </div>
         <p class="dash-note">Simulación de un informe de Power BI. En esta página los cambios se ven al instante. La frecuencia real de actualización depende de las fuentes y de la configuración.</p>
+        <div class="demo-next"><p>¿Le gustaría analizar un caso de su propia empresa?</p><a class="button outline" href="#demo">Solicitar demostración personalizada</a></div>
       </div>
     </section>
     <section class="section plans" id="planes" aria-labelledby="plans-heading">
+      <div class="future-object future-cube ornament-right" aria-hidden="true"><span class="future-float"><i></i><i></i><i></i><b></b></span></div>
       <div class="wrap">
         <div class="intro">
-          <span class="eyebrow">Planes</span>
-          <h2 id="plans-heading">¿Qué necesitas resolver hoy?</h2>
-          <p>Puedes empezar con un proceso o pedir una solución a la medida. Todos los planes incluyen reportes del ERP, Knowledge y acceso desde asistentes compatibles.</p>
+          <h2 id="plans-heading">Planes configurables a la realidad de su operación</h2>
         </div>
         <div class="plan-list">
           <article class="plan">
-            <div class="tier"><img src="assets/blocks.svg" alt=""></div>
-            <h3>ERP + Knowledge</h3>
-            <p>Para organizar una tarea que hoy depende de archivos o registros manuales.</p>
+            <h3>App Base</h3>
+            <p>Organice y controle su operación diaria.</p>
             <div class="price"><span>Desde</span><strong>$400.000</strong> COP / mes</div>
-            <ul>
-              <li>Adapta los campos y las validaciones a tu proceso.</li>
-              <li>Consulta reportes con filtros, totales y detalle de cada registro.</li>
-              <li>Documenta reglas y procedimientos que tu equipo pueda reutilizar.</li>
-            </ul>
-            <a class="button plan-link" href="#demo" data-plan="ERP + Knowledge">Consultar ERP</a>
+            <a class="button plan-link" href="#demo" data-plan="ERP + Knowledge">Consultar Plan Base</a>
+            <div class="plan-details">
+              <ul class="compare-features">
+                <li><div><strong>Gestión operativa y reportes:</strong> <span>ERP con reportes incluidos.</span></div></li>
+                <li><div><strong>Knowledge e IA:</strong> <span>Incluidos.</span></div></li>
+                <li><div><strong>Personalización:</strong> <span>Módulos y alcance base.</span></div></li>
+                <li><div><strong>Acompañamiento:</strong> <span>Soporte estándar e implementación inicial.</span></div></li>
+              </ul>
+            </div>
           </article>
           <article class="plan">
-            <div class="tier"><img src="assets/chart-no-axes-combined.svg" alt=""></div>
-            <h3>ERP + Power BI</h3>
-            <p>Para entender qué cambia en tus resultados y comparar periodos, clientes o productos.</p>
+            <h3>App + Power BI</h3>
+            <p>Conecte su operación con la gestión estratégica.</p>
             <div class="price"><span>Desde</span><strong>$1.000.000</strong> COP / mes</div>
-            <ul>
-              <li>Incluye el plan ERP + Knowledge.</li>
-              <li>Comparte las mismas medidas DAX entre los tableros y tu asistente de IA.</li>
-              <li>Con un especialista, diseña y revisa los indicadores que usa tu equipo.</li>
-            </ul>
-            <a class="button plan-link" href="#demo" data-plan="ERP + Power BI">Consultar Power BI</a>
+            <a class="button plan-link" href="#demo" data-plan="ERP + Power BI">Consultar App + Power BI</a>
+            <div class="plan-details">
+              <p class="plan-includes"><span aria-hidden="true">✦</span> Todo lo que incluye el plan App Base y además:</p>
+              <ul class="compare-features">
+                <li><div><strong>Power BI:</strong> <span>Modelos, medidas DAX e informes base.</span></div></li>
+                <li><div><strong>Personalización:</strong> <span>Usuarios, módulos ERP e informes de Power BI limitados.</span></div></li>
+              </ul>
+            </div>
           </article>
           <article class="plan emphasis">
-            <div class="tier"><img src="assets/layers.svg" alt=""><span>Recomendado</span></div>
+            <span class="recommendation">Recomendado</span>
             <h3>Solución a la medida</h3>
-            <p>Para integrar tus sistemas y desarrollar una solución propia con apoyo continuo.</p>
+            <p>Diseñe una solución que evolucione según sus necesidades.</p>
             <div class="price"><span>Según el alcance</span><strong>Por cotización</strong></div>
-            <ul>
-              <li>Diseñamos contigo los módulos y reportes de tu empresa.</li>
-              <li>Conectamos las fuentes acordadas y centralizamos el análisis en Power BI.</li>
-              <li>Te acompañamos para ajustar procesos, automatizaciones e indicadores.</li>
-            </ul>
-            <a class="button plan-link" href="#demo" data-plan="Solución a la medida">Cotizar mi solución</a>
+            <a class="button plan-link" href="#demo" data-plan="Solución a la medida">Solicitar cotización</a>
+            <div class="plan-details">
+              <p class="plan-includes"><span aria-hidden="true">✦</span> Todo lo que incluye App + Power BI y además:</p>
+              <ul class="compare-features">
+                <li><div><strong>Integraciones a medida:</strong> <span>Fuentes y sistemas según proyecto.</span></div></li>
+                <li><div><strong>Personalización:</strong> <span>Módulos y reglas de negocio a la medida.</span></div></li>
+                <li><div><strong>Acompañamiento:</strong> <span>Consultoría y evolución continua según propuesta.</span></div></li>
+              </ul>
+            </div>
           </article>
         </div>
-        <p class="price-note">Valores mensuales de referencia en COP. La propuesta especifica usuarios, licencias, integraciones y horas de acompañamiento.</p>
+        <p class="price-note"><strong>Personalización y alcance:</strong> Todos nuestros planes admiten ajustes según las necesidades de su empresa, respetando los límites operativos y técnicos propios de cada nivel.</p>
       </div>
     </section>
     <section class="section support" id="acompanamiento" aria-labelledby="support-heading">
+      <div class="future-object future-network ornament-left" aria-hidden="true"><span class="future-float"><i></i><i></i><i></i><i></i><b></b></span></div>
       <div class="wrap">
         <div class="intro">
-          <span class="eyebrow">Acompañamiento experto</span>
-          <h2 id="support-heading">¿Por qué elegir Data BI?</h2>
+          <span class="eyebrow">Nuestro diferencial</span>
+          <h2 id="support-heading">¿Por qué elegir DATA BI?</h2>
         </div>
         <div class="reasons">
-          <article><span class="ico"><img alt="" src="assets/users-round.svg"></span><h3>Más de 8 años de experiencia</h3><p>Hemos desarrollado soluciones de analítica para empresas de agricultura, comercio y transporte.</p></article>
-          <article><span class="ico"><img alt="" src="assets/handshake.svg"></span><h3>Un especialista a tu lado</h3><p>Contrastamos los resultados con tus registros y ayudamos al equipo a mantener sus reportes cuando cambia el negocio.</p></article>
-          <article><span class="ico"><img alt="" src="assets/database.svg"></span><h3>Aprovecha lo que ya tienes</h3><p>Partimos de tus archivos, tu ERP o tu modelo de Power BI. Tú eliges qué proceso mejorar primero.</p></article>
-          <article><span class="ico"><img alt="" src="assets/map-pin.svg"></span><h3>Atención desde Barranquilla</h3><p>Habla directamente con el equipo que diseña tu solución. También trabajamos de forma remota en toda Colombia.</p></article>
+          <article><span class="ico"><img alt="" src="assets/circle-check.svg"></span><h3>Implementación estructurada y acompañada</h3><p>Acompañamiento técnico y funcional en cada fase de puesta en marcha para asegurar una adopción ordenada.</p></article>
+          <article><span class="ico"><img alt="" src="assets/lock-keyhole.svg"></span><h3>Información centralizada en la nube</h3><p>Centralice sus datos operativos y financieros en la nube, con acceso gestionado según los permisos de su organización.</p></article>
+          <article><span class="ico"><img alt="" src="assets/globe.svg"></span><h3>Atención directa desde Barranquilla a todo el país y el exterior</h3><p>Soporte cercano y remoto con cobertura nacional e internacional para acompañar su operación.</p></article>
+          <article><span class="ico"><img alt="" src="assets/trending-up.svg"></span><h3>Escalabilidad acorde a su crecimiento</h3><p>Evolucione sus módulos operativos e indicadores gerenciales al ritmo en que crece su empresa.</p></article>
         </div>
+        <aside class="experience" aria-labelledby="experience-title">
+          <div class="experience-intro"><h3 id="experience-title">Experiencia aplicada a negocios reales.</h3><p>Soluciones analíticas y operativas desarrolladas para empresas de distintos sectores.</p></div>
+          <div class="experience-items">
+            <div><img alt="" src="assets/layers.svg"><strong>Agroindustria</strong><span>Costos, producción y rentabilidad.</span></div>
+            <div><img alt="" src="assets/blocks.svg"><strong>Transporte</strong><span>Gestión operativa y financiera.</span></div>
+            <div><img alt="" src="assets/chart-column.svg"><strong>Gestión financiera</strong><span>Presupuestos y control gerencial.</span></div>
+          </div>
+        </aside>
         <div class="answers">
           <details id="compatibilidad">
             <summary>¿Puedo usar ChatGPT, Claude o Gemini?</summary>
-            <p>La conexión con Data BI depende de que tu asistente admita herramientas externas mediante MCP. En ChatGPT y Claude revisamos el plan y los permisos. Para Gemini validamos la disponibilidad en tu entorno, por ejemplo en Gemini Enterprise.</p>
+            <p>La conexión con Data BI depende de que su asistente admita herramientas externas mediante MCP. En ChatGPT y Claude revisamos el plan y los permisos. Para Gemini validamos la disponibilidad en su entorno, por ejemplo en Gemini Enterprise.</p>
           </details>
           <details>
             <summary>¿Cuándo conviene pasar de los reportes del ERP a Power BI?</summary>
-            <p>Si quieres saber qué vendiste o consultar el detalle por cliente, puedes empezar en el ERP. Power BI es útil cuando necesitas cruzar fuentes, comparar periodos o reutilizar la misma definición de margen en varios análisis y consultas de IA.</p>
+            <p>Para consultar las ventas o el detalle por cliente, puede empezar en el ERP. Power BI es útil cuando necesita cruzar fuentes, comparar periodos o reutilizar la misma definición de margen en varios análisis y consultas de IA.</p>
           </details>
           <details>
             <summary>¿Qué puede hacer la IA con mi información?</summary>
-            <p>El asistente puede consultar los datos y usar las herramientas que tengas habilitadas. Knowledge le da contexto para interpretar tus preguntas. Los permisos se configuran por separado en los sistemas conectados.</p>
+            <p>El asistente puede consultar los datos y usar las herramientas que tenga habilitadas. Knowledge le da contexto para interpretar sus preguntas. Los permisos se configuran por separado en los sistemas conectados.</p>
           </details>
         </div>
       </div>
@@ -283,23 +334,48 @@
       <div class="wrap contact-grid">
         <div>
           <span class="eyebrow">Demo personalizada</span>
-          <h2 id="contact-heading">Hablemos del proceso que te quita tiempo.</h2>
-          <p>Trae un ejemplo de tu día a día. Revisaremos qué podrías resolver primero, qué datos necesitas y cómo medir si el cambio te ahorra trabajo.</p>
+          <h2 id="contact-heading">Hablemos de las necesidades de su empresa.</h2>
+          <p>Cuéntenos qué necesita resolver. Le ayudaremos a identificar la solución adecuada, los primeros pasos y cómo medir su valor.</p>
+          <div class="future-object future-orbit ornament-contact" aria-hidden="true"><span class="future-float"><i></i><i></i><i></i><b></b></span></div>
         </div>
-        <form id="contact-form">
-          <label for="interest">Me interesa</label>
+        <form id="contact-form" method="post" action="/api/contact">
+          <p class="contact-form-intro">Complete sus datos y nuestro equipo se pondrá en contacto con usted.</p>
+          <div class="contact-fields">
+            <div>
+              <label for="contact-name">Nombre completo <span>*</span></label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Nombre y apellido">
+            </div>
+            <div>
+              <label for="contact-company">Empresa <span>*</span></label>
+              <input id="contact-company" name="company" type="text" autocomplete="organization" required maxlength="120" placeholder="Nombre de la empresa">
+            </div>
+            <div>
+              <label for="contact-email">Correo electrónico</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="150" placeholder="nombre@empresa.com" aria-describedby="contact-channel-hint">
+            </div>
+            <div>
+              <label for="contact-phone">Teléfono</label>
+              <input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+57 300 000 0000" aria-describedby="contact-channel-hint">
+            </div>
+          </div>
+          <p id="contact-channel-hint" class="contact-hint">Indique al menos un medio de contacto: correo electrónico o teléfono.</p>
+          <label for="interest">Me interesa <span>*</span></label>
           <div class="select-wrap">
-            <select id="interest">
+            <select id="interest" name="interest" required>
               <option>Definir por dónde empezar</option>
-              <option>ERP + Knowledge</option>
-              <option>ERP + Power BI</option>
+              <option value="ERP + Knowledge">App Base</option>
+              <option value="ERP + Power BI">App + Power BI</option>
               <option>Solución a la medida</option>
             </select>
           </div>
-          <label for="challenge">¿Qué te gustaría resolver? <span>(opcional)</span></label>
-          <textarea id="challenge" rows="3" maxlength="650" placeholder="Cada semana consolidamos las ventas de tres sedes a mano."></textarea>
-          <button class="button mint" type="submit"><img src="assets/mail.svg" alt="">Preparar correo de solicitud</button>
-          <p class="email-instruction" id="mail-status" role="status">Tu aplicación de correo abrirá un borrador para que lo revises y envíes.</p>
+          <label for="challenge">¿Qué le gustaría resolver? <span>(opcional)</span></label>
+          <textarea id="challenge" name="challenge" rows="4" maxlength="1500" placeholder="Describa brevemente su necesidad, proceso o desafío empresarial."></textarea>
+          <div class="contact-trap" aria-hidden="true"><label for="contact-website">Deje este campo vacío</label><input id="contact-website" name="website" tabindex="-1" autocomplete="off"></div>
+          <label class="contact-consent"><input id="contact-consent" type="checkbox" name="consent" required><span>Autorizo a DATA BI a utilizar estos datos para responder a mi solicitud y contactarme sobre los servicios de mi interés.</span></label>
+          <div id="contact-verification"></div>
+          <button class="button mint" id="contact-submit" type="submit" disabled><img src="assets/mail.svg" alt="">Enviar solicitud</button>
+          <p class="email-instruction" id="mail-status" role="status" aria-live="polite">Preparando el formulario de contacto…</p>
+          <noscript><p>Active JavaScript para enviar su solicitud desde la página.</p></noscript>
           <a href="mailto:malcom@data-bi.app" class="mail">malcom@data-bi.app</a>
         </form>
       </div>
@@ -307,8 +383,9 @@
   </main>
   <footer>
     <div class="wrap footer-row">
-      <a class="logo" href="#inicio" aria-label="Data BI, inicio"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>data-bi<span>.</span></a>
+      <a class="logo" href="#inicio" aria-label="Data BI, inicio"><img src="assets/data-bi-logo.webp" alt="" width="120" height="61"><span class="brand-name">DATA BI</span></a>
       <span>Barranquilla, Colombia · Atención remota</span>
+      <a class="footer-instagram" href="https://www.instagram.com/databi_27/" target="_blank" rel="noopener noreferrer" aria-label="Síganos en Instagram, abre una nueva pestaña"><span class="instagram-icon" aria-hidden="true"></span><span>Síganos en Instagram</span></a>
       <a href="#inicio">Volver al inicio</a>
     </div>
   </footer>

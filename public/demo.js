@@ -204,7 +204,7 @@ function series(group) {
   },[0,0]));
   return [...history,[summary(group).sales,target(group).sales]];
 }
-// The same numbers drive the overview, the report, the example replies and the charts.
+// The same numbers drive the report, the example replies and the charts.
 function plot(id,group) {
   const pairs = series(group);
   const cap = Math.ceil(Math.max(...pairs.flat()) / 15000000) * 15000000;
@@ -227,18 +227,6 @@ function plot(id,group) {
     col.innerHTML = '<i style="height:'+(100*rev/cap)+'%"></i><i style="height:'+(100*goal/cap)+'%"></i><span>'+months[i]+'</span><small>Ventas '+abr(rev)+'<br>Meta '+abr(goal)+'</small>';
     chart.append(col);
   });
-}
-function overview() {
-  const data = summary(-1);
-  const goal = target(-1);
-  setText('hero-sales',cash(data.sales));
-  const gap = data.sales/goal.sales-1;
-  setText('hero-delta',(gap>0?'+':'')+pct(gap));
-  byId('hero-delta').classList.toggle('negative',gap<0);
-  setText('hero-finding',data.sales>goal.sales?'Superaste la meta de ventas.':data.sales===goal.sales?'Alcanzaste la meta de ventas.':'Las ventas están por debajo de la meta.');
-  const short = goal.profit - data.profit;
-  setText('hero-profit', short>0 ? 'Faltan '+wordCash(short)+' para la meta de utilidad bruta.' : short===0 ? 'También se cumplió la meta de utilidad bruta.' : 'La utilidad bruta supera su meta en '+wordCash(-short)+'.');
-  plot('hero-chart',-1);
 }
 function dashboard() {
   const now = summary(selection);
@@ -297,7 +285,6 @@ document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click'
 }));
 function updateAnalysis() {
   answer();
-  overview();
   dashboard();
 }
 const hint = byId('erp-note').textContent;
@@ -364,23 +351,81 @@ byId('copy-guide').addEventListener('click', async () => {
 
 const interest = byId('interest');
 const mailStatus = byId('mail-status');
-const mailHint = mailStatus.textContent;
+const contactForm = byId('contact-form');
+const contactSubmit = byId('contact-submit');
+const contactEmail = byId('contact-email');
+const contactPhone = byId('contact-phone');
+let contactWidget;
+let contactReady = false;
+let sendingContact = false;
+const setContactStatus = (message, state = '') => {
+  mailStatus.textContent = message;
+  mailStatus.dataset.state = state;
+};
 document.querySelectorAll('[data-plan]').forEach(link => link.addEventListener('click', () => {
   interest.value = link.dataset.plan;
-  mailStatus.textContent = mailHint;
 }));
-byId('contact-form').addEventListener('input', () => { mailStatus.textContent = mailHint; });
-byId('contact-form').addEventListener('submit', event => {
+function validateChannel() {
+  contactEmail.setCustomValidity(!contactEmail.value.trim() && !contactPhone.value.trim()
+    ? 'Indique un correo electrónico o un teléfono de contacto.' : '');
+}
+contactEmail.addEventListener('input', validateChannel);
+contactPhone.addEventListener('input', validateChannel);
+async function initContact() {
+  try {
+    const response = await fetch('/api/contact', { cache: 'no-store' });
+    const config = await response.json();
+    if (!response.ok || !config.siteKey) throw Error('not configured');
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async = true;
+    script.onload = () => {
+      contactWidget = window.turnstile.render('#contact-verification', {
+        sitekey: config.siteKey, theme: 'auto', action: 'contact', appearance: 'interaction-only',
+        callback: () => { contactReady = true; contactSubmit.disabled = sendingContact; if (!mailStatus.dataset.state) setContactStatus('Su solicitud será enviada directamente a nuestro equipo.'); },
+        'expired-callback': () => { contactReady = false; contactSubmit.disabled = true; },
+        'error-callback': () => { contactReady = false; contactSubmit.disabled = true; setContactStatus('No fue posible verificar la conexión. Recargue la página o escríbanos directamente.', 'error'); }
+      });
+    };
+    script.onerror = () => setContactStatus('No fue posible cargar la verificación. Puede escribirnos directamente.', 'error');
+    document.head.append(script);
+  } catch {
+    setContactStatus('El envío directo aún no está disponible. Puede escribirnos directamente a malcom@data-bi.app.', 'error');
+  }
+}
+contactForm.addEventListener('submit', async event => {
   event.preventDefault();
-  const challenge = byId('challenge').value.trim();
-  const address = document.querySelector('.mail').getAttribute('href');
-  const subject = 'Demo de Data BI · ' + interest.value;
-  const body = [
-    'Hola, Malcom. Me gustaría coordinar una demo de Data BI.',
-    'Mi interés es ' + interest.value + '.',
-    challenge,
-    '¿Qué horarios tienes disponibles?'
-  ].filter(Boolean).join('\r\n\r\n');
-  location.href = address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  mailStatus.textContent = 'Revisa y envía el borrador en tu aplicación de correo. También puedes escribirnos directamente.';
+  validateChannel();
+  if (!contactForm.reportValidity() || !contactReady || sendingContact) return;
+  sendingContact = true;
+  contactSubmit.disabled = true;
+  contactForm.setAttribute('aria-busy', 'true');
+  const fields = new FormData(contactForm);
+  const data = Object.fromEntries(fields);
+  data.consent = byId('contact-consent').checked;
+  data.token = window.turnstile.getResponse(contactWidget);
+  delete data['cf-turnstile-response'];
+  setContactStatus('Enviando su solicitud…');
+  try {
+    const response = await fetch('/api/contact', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)
+    });
+    const result = await response.json();
+    if (!response.ok || result.ok !== true) {
+      setContactStatus(result.message || 'No fue posible enviar su solicitud. Intente nuevamente.', 'error');
+      return;
+    }
+    contactForm.reset();
+    contactEmail.setCustomValidity('');
+    setContactStatus('Solicitud enviada correctamente. Gracias por contactarnos; nuestro equipo se comunicará con usted.', 'success');
+  } catch {
+    setContactStatus('No pudimos confirmar el envío. Conserve sus datos e intente de nuevo o escríbanos directamente.', 'error');
+  } finally {
+    sendingContact = false;
+    contactReady = false;
+    contactSubmit.disabled = true;
+    contactForm.removeAttribute('aria-busy');
+    window.turnstile.reset(contactWidget);
+  }
 });
+initContact();
