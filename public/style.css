@@ -1173,3 +1173,62 @@ body:has(#hero-motion:checked) :is(.products,.site-header)::after {animation:non
  html {scroll-behavior:auto;}
  *,*::before,*::after {animation:none!important;transition:none!important;}
 }
+
+/* Pequeños objetos de datos: volumen, circuitos y órbitas en espacio negativo. */
+.future-object {display:none;pointer-events:none;user-select:none;}
+@media(min-width:1200px) {
+ .future-object {
+  display:grid;place-items:center;position:absolute;z-index:0;width:112px;height:112px;
+  top:clamp(4.6rem,8vw,7.1rem); --object-ink:#34465f;--object-gold:#b69855;--object-glass:#93a4b82c;
+  opacity:.88;isolation:isolate;
+ }
+ .future-object::before {content:"";position:absolute;inset:14px;border-radius:50%;background:radial-gradient(ellipse,#dfbc5f22,transparent 72%);filter:blur(5px);z-index:-1;}
+ .ornament-left {left:max(3.4%,calc((100% - 1250px)/2 + 10px));}
+ .ornament-right {right:max(3.4%,calc((100% - 1250px)/2 + 10px));}
+ .future-float {display:block;position:relative;width:88px;height:88px;animation:dbi-object-float 7.5s ease-in-out infinite;}
+ .future-float i,.future-float b {position:absolute;display:block;}
+ .ornament-right .future-float {animation-delay:-3.5s;}
+ /* Capas de información: tres placas isométricas y un pulso de transmisión. */
+ .future-stack .future-float i {width:62px;height:62px;left:13px;top:12px;border-radius:9px;transform:rotate(45deg) skew(-10deg,-10deg) scaleY(.62);border:1px solid #8090a9b5;background:linear-gradient(145deg,#ebeff5,#b2c2d499);box-shadow:3px 6px 0 #34465f21;}
+ .future-stack .future-float i:nth-child(1) {top:27px;background:linear-gradient(145deg,#b9c7d8,#8293a8);}
+ .future-stack .future-float i:nth-child(2) {top:12px;background:linear-gradient(145deg,#e2e8f0,#a9bacd);}
+ .future-stack .future-float i:nth-child(3) {top:-3px;background:linear-gradient(135deg,#fff,#e9d8a9);border-color:#b69855;box-shadow:3px 5px 0 #a3833a35;}
+ .future-stack .future-float b {width:6px;height:6px;left:42px;top:11px;background:#b69855;border-radius:50%;box-shadow:0 0 9px #dfbc5f;animation:dbi-object-pulse 3.2s ease-in-out infinite;}
+ /* Núcleo en órbita: anillos finos y pequeños puntos de datos. */
+ .future-orbit .future-float i {inset:7px;border:1px solid #8090a9a6;border-radius:50%;}
+ .future-orbit .future-float i:nth-child(1) {transform:rotate(-28deg) scaleY(.48);border-color:var(--object-gold);}
+ .future-orbit .future-float i:nth-child(2) {transform:rotate(52deg) scaleY(.48);}
+ .future-orbit .future-float i:nth-child(3) {inset:2px;border-style:dashed;opacity:.65;animation:dbi-object-rotate 24s linear infinite;}
+ .future-orbit .future-float i:nth-child(3)::before {content:"";position:absolute;left:8px;top:10px;width:5px;height:5px;border-radius:50%;background:#c4a456;box-shadow:0 0 7px #dfbc5f;}
+ .future-orbit .future-float b {inset:29px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff8dc,#d5b569 32%,#9a7836 73%);box-shadow:0 0 20px #dfbc5f55,inset -4px -4px 8px #533d2429;animation:dbi-object-pulse 4.2s ease-in-out infinite;}
+ /* Evolución analítica: barras libres sin simular valores reales. */
+ .future-signal {--object-gold:#e5c974;--object-ink:#acc1dc;opacity:1;top:clamp(3.7rem,6vw,5.3rem);right:max(7%,calc((100% - 1110px)/2 + 28px));}
+ .future-signal .future-float {width:100px;height:78px;border-bottom:1px solid #b5c9e15e;background:linear-gradient(90deg,transparent,#8ea9c00a,transparent);transform:rotate(-6deg);}
+ .future-signal .future-float i {width:15px;bottom:9px;border:1px solid #afc1d660;border-radius:4px 4px 1px 1px;background:linear-gradient(#8babc36b,#48658352);transform-origin:bottom;animation:dbi-object-bars 4.6s ease-in-out infinite;}
+ .future-signal .future-float i:nth-child(1) {left:8px;height:24px;}
+ .future-signal .future-float i:nth-child(2) {left:31px;height:39px;animation-delay:-.8s;}
+ .future-signal .future-float i:nth-child(3) {left:54px;height:33px;animation-delay:-1.6s;}
+ .future-signal .future-float i:nth-child(4) {left:77px;height:57px;background:linear-gradient(#f1d78f,#b18c43);border-color:#f1d78f80;animation-delay:-2.4s;}
+ .future-signal .future-float b {width:5px;height:5px;right:5px;top:2px;border-radius:50%;background:#e6c56e;box-shadow:0 0 15px #e6c56e;animation:dbi-object-pulse 3s ease-in-out infinite;}
+ /* Módulo tridimensional: tres caras, acabados azul y oro. */
+ .future-cube .future-float i {width:76px;height:76px;top:6px;left:6px;}
+ .future-cube .future-float i:nth-child(1) {clip-path:polygon(50% 0,98% 28%,50% 56%,2% 28%);background:linear-gradient(135deg,#faf5e4,#c4a557);}
+ .future-cube .future-float i:nth-child(2) {clip-path:polygon(2% 30%,49% 58%,49% 100%,2% 72%);background:linear-gradient(140deg,#8c9eb6,#3b526c);}
+ .future-cube .future-float i:nth-child(3) {clip-path:polygon(51% 58%,98% 30%,98% 72%,51% 100%);background:linear-gradient(135deg,#304962,#15283d);}
+ .future-cube .future-float b {width:6px;height:6px;top:25px;left:41px;border-radius:50%;background:#fff8e5;box-shadow:0 0 11px #dfbc5f;animation:dbi-object-pulse 3.6s ease-in-out infinite;}
+ /* Red de conocimiento: nodos vinculados a un núcleo. */
+ .future-network .future-float {background:linear-gradient(45deg,transparent 49%,#8c9bb2a0 49%,#8c9bb2a0 50%,transparent 50%),linear-gradient(-45deg,transparent 49%,#8c9bb2a0 49%,#8c9bb2a0 50%,transparent 50%);background-size:62px 62px;background-position:center;background-repeat:no-repeat;}
+ .future-network .future-float i {width:13px;height:13px;border-radius:50%;background:#eaf0f7;border:1px solid #8293ab;box-shadow:0 0 0 4px #93a4b818;animation:dbi-object-pulse 4s ease-in-out infinite;}
+ .future-network .future-float i:nth-child(1) {left:9px;top:9px;}
+ .future-network .future-float i:nth-child(2) {right:9px;top:9px;animation-delay:-1s;}
+ .future-network .future-float i:nth-child(3) {left:9px;bottom:9px;animation-delay:-2s;}
+ .future-network .future-float i:nth-child(4) {right:9px;bottom:9px;animation-delay:-3s;}
+ .future-network .future-float b {inset:31px;border-radius:7px;transform:rotate(45deg);background:linear-gradient(135deg,#f3d993,#a9873d);box-shadow:0 0 16px #dfbc5f40;}
+ .ornament-contact {position:relative;top:auto;width:92px;height:88px;margin-top:1.45rem;--object-gold:#e2c16d;opacity:.9;}
+ .ornament-contact .future-float {scale:.9;}
+ .ornament-contact::before {background:radial-gradient(ellipse,#dfbc5f30,transparent 72%);}
+}
+@keyframes dbi-object-float {0%,100%{translate:0 0;}50%{translate:0 -7px;}}
+@keyframes dbi-object-pulse {0%,100%{opacity:.75;}50%{opacity:1;}}
+@keyframes dbi-object-rotate {to{rotate:360deg;}}
+@keyframes dbi-object-bars {0%,100%{scale:1 1;}50%{scale:1 .78;}}
