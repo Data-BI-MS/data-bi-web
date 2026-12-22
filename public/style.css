@@ -787,7 +787,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .hero-copy .hero-promise { margin:.9rem auto 1.7rem; font-size:.95rem; color:#cdd3df; }
 .hero-copy .button.mint { min-height:3.25rem; padding-inline:1.65rem; background:#283043; border:1px solid #c6a556; color:white; border-radius:12px; font-weight:700; }
 .hero-copy .button.mint:hover { background:#37445a; }
-.hero-mini { display:none; position:absolute; z-index:0; top:53%; width:clamp(155px,15vw,220px); padding:1rem .8rem .8rem; text-align:left; background:#222a3b; border:1px solid #dfbc5f33; border-radius:15px; box-shadow:0 9px 25px #0003; color:#e4e8f0; }
+.hero-mini { display:none; position:absolute; z-index:0; top:30%; width:clamp(180px,16.5vw,245px); padding:1rem .8rem .8rem; text-align:left; background:#222a3b; border:1px solid #dfbc5f33; border-radius:15px; box-shadow:0 9px 25px #0003; color:#e4e8f0; }
 .hero-mini-erp { left:0; transform:rotate(-3deg); }
 .hero-mini-bi { right:0; transform:rotate(3deg); }
 .mini-heading { display:flex; justify-content:space-between; align-items:center; gap:.4rem; margin-bottom:.75rem; font-size:.67rem; color:#dfbc5f; }
