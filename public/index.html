@@ -43,6 +43,14 @@
   </header>
   <main id="contenido">
     <section class="hero" aria-labelledby="promesa">
+      <input class="hero-motion-toggle" type="checkbox" id="hero-motion" aria-label="Pausar animación de la portada">
+      <div class="hero-atmosphere" aria-hidden="true">
+        <div class="hero-gridlines"></div>
+        <div class="data-orbit data-orbit-left"><i></i><i></i><i></i></div>
+        <div class="data-orbit data-orbit-right"><i></i><i></i><i></i></div>
+        <div class="data-rail rail-left"><i></i></div>
+        <div class="data-rail rail-right"><i></i></div>
+      </div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <span class="hero-label">Barranquilla, Colombia · Atención remota</span>
@@ -54,20 +62,21 @@
           </div>
         </div>
         <div class="hero-mini hero-mini-erp" aria-hidden="true">
-          <div class="mini-heading"><strong>APP DATA BI</strong><span>ERP</span></div>
+          <div class="mini-heading"><strong><img src="assets/database.svg" alt="">APP DATA BI</strong><span>ERP</span></div>
           <div class="mini-row"><span>Ventas</span><b>$108 M</b></div>
           <div class="mini-row"><span>Costos</span><b>$81 M</b></div>
           <div class="mini-row"><span>Utilidad</span><b>$27 M</b></div>
           <small>Ejemplo de registro operativo</small>
         </div>
         <div class="hero-mini hero-mini-bi" aria-hidden="true">
-          <div class="mini-heading"><strong>POWER BI</strong><span>+8 %</span></div>
+          <div class="mini-heading"><strong><img src="assets/chart-column.svg" alt="">POWER BI</strong><span>+8 %</span></div>
           <small>Ventas frente al presupuesto</small>
           <b class="mini-total">$108 M</b>
           <div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div>
           <small>Indicadores de ejemplo</small>
         </div>
       </div>
+      <label class="hero-motion-control" for="hero-motion" title="Controlar la animación"><span aria-hidden="true" class="motion-icon"></span><span class="motion-pause">Pausar animación</span><span class="motion-play">Reanudar animación</span></label>
     </section>
 
     <section class="assistant-strip" aria-label="Asistentes de inteligencia artificial">

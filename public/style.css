@@ -1004,3 +1004,85 @@ html { scroll-padding-top:85px; }
  .experience-items > div + div { border-top:1px solid #e1e5ea; padding-top:.85rem; }
  .demo-next { flex-direction:column; align-items:flex-start; }
 }
+
+/* Portada tecnológica: movimiento ambiental y paneles de datos ilustrativos. */
+.hero { background:#101725; }
+.hero::before {
+ background:radial-gradient(ellipse at 5% 32%,#293c573b,transparent 37%),
+ radial-gradient(ellipse at 96% 34%,#334a6540,transparent 39%),
+ radial-gradient(ellipse at 50% 105%,#be984b14,transparent 50%),
+ linear-gradient(118deg,#141e2d,#101725 43%,#111827);
+}
+.hero-atmosphere { position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+.hero-gridlines {
+ position:absolute; inset:0;
+ background-image:linear-gradient(#9cb3d510 1px,transparent 1px),linear-gradient(90deg,#9cb3d510 1px,transparent 1px);
+ background-size:48px 48px;
+ mask-image:radial-gradient(ellipse at center,transparent 20%,#0008 65%,#000);
+ opacity:.75;
+}
+.data-orbit,.data-rail { display:none; }
+.hero-mini {
+ border:1px solid #b8c6dd36; border-top-color:#e1bd655e;
+ background:linear-gradient(145deg,#29374b,#192536 60%,#192231);
+ box-shadow:0 18px 50px #0005,0 0 38px #af854a10,inset 0 1px #ffffff10;
+ overflow:hidden;
+ padding:1.12rem .9rem .9rem;
+}
+.hero-mini::before {
+ content:""; position:absolute; inset:0; pointer-events:none;
+ background:linear-gradient(112deg,transparent 28%,#e6c67411 45%,#ffffff0d 48%,transparent 62%);
+ transform:translateX(-105%); animation:dbi-sheen 8s ease-in-out infinite;
+}
+.hero-mini-bi::before { animation-delay:2.5s; }
+.mini-heading strong { display:flex; align-items:center; gap:.4rem; letter-spacing:.035em; }
+.mini-heading img { width:.94rem;height:.94rem;filter:brightness(0) saturate(100%) invert(86%) sepia(40%) saturate(551%) hue-rotate(349deg); }
+.mini-row { border:1px solid #e0e7f20b; background:#0d192d55; }
+.mini-bars i { transform-origin:bottom; animation:dbi-bar-intro 1.2s cubic-bezier(.18,.76,.25,1) both; }
+.mini-bars i:nth-child(2) {animation-delay:.11s}
+.mini-bars i:nth-child(3) {animation-delay:.22s}
+.mini-bars i:nth-child(4) {animation-delay:.33s}
+.mini-bars i:nth-child(5) {animation-delay:.44s; background:linear-gradient(#f2d590,#c5a449)}
+@media(min-width:1200px) {
+ .data-orbit { display:block; position:absolute; width:clamp(245px,23vw,370px); aspect-ratio:1; top:12%; border:1px solid #d9b96525; border-radius:50%; }
+ .data-orbit-left { left:clamp(-85px,-4vw,-35px); transform:rotate(-24deg); }
+ .data-orbit-right { right:clamp(-85px,-4vw,-35px); transform:rotate(24deg); }
+ .data-orbit::before,.data-orbit::after { content:"";position:absolute;border-radius:50%;inset:15px;border:1px dashed #87a4c327; }
+ .data-orbit::after { inset:-19px;border:1px solid #87a4c314; }
+ .data-orbit i { position:absolute; width:6px;height:6px;background:#dfbc5f;border-radius:50%;box-shadow:0 0 13px 3px #dfbc5f75;top:calc(50% - 3px);left:calc(50% - 3px);transform:rotate(var(--phase)) translateX(clamp(122px,11.5vw,185px));animation:dbi-orbit 15s linear infinite; }
+ .data-orbit i:nth-child(1) { --phase:30deg; }
+ .data-orbit i:nth-child(2) { --phase:150deg; width:4px;height:4px;opacity:.65; }
+ .data-orbit i:nth-child(3) { --phase:265deg;width:3px;height:3px;opacity:.55; }
+ .data-orbit-right i { animation-direction:reverse; }
+ .data-rail {display:block;position:absolute;width:clamp(150px,15vw,230px);height:1px;top:78%;background:linear-gradient(90deg,transparent,#c9a96065,transparent);}
+ .rail-left {left:2.5%}
+ .rail-right {right:2.5%}
+ .data-rail i {position:absolute;left:0;top:-2px;width:5px;height:5px;background:#f2d590;border-radius:50%;box-shadow:0 0 11px #dfbc5f;animation:dbi-rail 5s ease-in-out infinite;}
+ .rail-right i {animation-direction:reverse;animation-delay:1.3s}
+ .hero-mini-erp { animation:dbi-float-left 7s ease-in-out infinite; }
+ .hero-mini-bi { animation:dbi-float-right 7s ease-in-out -3.5s infinite; }
+}
+@keyframes dbi-float-left { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-7px) rotate(-1deg)} }
+@keyframes dbi-float-right { 0%,100%{transform:translateY(0) rotate(2deg)} 50%{transform:translateY(-7px) rotate(1deg)} }
+@keyframes dbi-sheen { 0%,22%{transform:translateX(-105%)} 52%,100%{transform:translateX(105%)} }
+@keyframes dbi-bar-intro { from{transform:scaleY(.12);opacity:.3} to{transform:scaleY(1);opacity:1} }
+@keyframes dbi-orbit { to{transform:rotate(calc(var(--phase) + 360deg)) translateX(clamp(122px,11.5vw,185px))} }
+@keyframes dbi-rail { 0%,12%{left:0;opacity:0} 25%{opacity:1} 75%{opacity:1} 88%,100%{left:100%;opacity:0} }
+.hero-motion-toggle {position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;}
+.hero-motion-control {display:none;}
+@media(min-width:1200px) {
+ .hero-motion-control {position:absolute;right:max(2.4%,1rem);bottom:.85rem;z-index:2;display:flex;align-items:center;gap:.4rem;margin:0;color:#c1c9d7;font-size:.69rem;font-weight:400;cursor:pointer;padding:.28rem .4rem;border-radius:4px;}
+ .hero-motion-control:hover {color:#f0d58b;}
+ .hero-motion-toggle:focus-visible ~ .hero-motion-control {outline:2px solid #dfbc5f;outline-offset:3px;}
+ .motion-icon {display:block;width:9px;height:10px;border-left:2px solid currentColor;border-right:2px solid currentColor;}
+ .hero-motion-control .motion-play {display:none;}
+ .hero-motion-toggle:checked ~ .hero-motion-control .motion-pause {display:none;}
+ .hero-motion-toggle:checked ~ .hero-motion-control .motion-play {display:inline;}
+ .hero-motion-toggle:checked ~ .hero-motion-control .motion-icon {width:0;height:0;border:5px solid transparent;border-left:7px solid currentColor;border-right:0;}
+}
+.hero-motion-toggle:checked ~ .hero-atmosphere *, .hero-motion-toggle:checked ~ .hero-grid .hero-mini, .hero-motion-toggle:checked ~ .hero-grid .hero-mini::before, .hero-motion-toggle:checked ~ .hero-grid .mini-bars i {animation-play-state:paused;}
+@media(max-width:1199px) { .hero-motion-toggle {display:none;} }
+@media(prefers-reduced-motion:reduce) {
+ .hero-atmosphere *, .hero-grid .hero-mini,.hero-grid .hero-mini::before,.hero-grid .mini-bars i {animation:none!important;}
+ .hero-motion-toggle,.hero-motion-control {display:none!important;}
+}
