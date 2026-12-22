@@ -337,10 +337,30 @@
           <p>Cuéntenos qué necesita resolver. Le ayudaremos a identificar la solución adecuada, los primeros pasos y cómo medir su valor.</p>
           <div class="future-object future-orbit ornament-contact" aria-hidden="true"><span class="future-float"><i></i><i></i><i></i><b></b></span></div>
         </div>
-        <form id="contact-form">
-          <label for="interest">Me interesa</label>
+        <form id="contact-form" method="post" action="/api/contact">
+          <p class="contact-form-intro">Complete sus datos y nuestro equipo se pondrá en contacto con usted.</p>
+          <div class="contact-fields">
+            <div>
+              <label for="contact-name">Nombre completo <span>*</span></label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Nombre y apellido">
+            </div>
+            <div>
+              <label for="contact-company">Empresa <span>*</span></label>
+              <input id="contact-company" name="company" type="text" autocomplete="organization" required maxlength="120" placeholder="Nombre de la empresa">
+            </div>
+            <div>
+              <label for="contact-email">Correo electrónico</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="150" placeholder="nombre@empresa.com" aria-describedby="contact-channel-hint">
+            </div>
+            <div>
+              <label for="contact-phone">Teléfono</label>
+              <input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+57 300 000 0000" aria-describedby="contact-channel-hint">
+            </div>
+          </div>
+          <p id="contact-channel-hint" class="contact-hint">Indique al menos un medio de contacto: correo electrónico o teléfono.</p>
+          <label for="interest">Me interesa <span>*</span></label>
           <div class="select-wrap">
-            <select id="interest">
+            <select id="interest" name="interest" required>
               <option>Definir por dónde empezar</option>
               <option value="ERP + Knowledge">App Base</option>
               <option value="ERP + Power BI">App + Power BI</option>
@@ -348,9 +368,13 @@
             </select>
           </div>
           <label for="challenge">¿Qué le gustaría resolver? <span>(opcional)</span></label>
-          <textarea id="challenge" rows="3" maxlength="650" placeholder="Cada semana consolidamos las ventas de tres sedes a mano."></textarea>
-          <button class="button mint" type="submit"><img src="assets/mail.svg" alt="">Preparar solicitud por correo</button>
-          <p class="email-instruction" id="mail-status" role="status">Se abrirá un borrador en su aplicación de correo. Revíselo y envíelo para solicitar la demostración.</p>
+          <textarea id="challenge" name="challenge" rows="4" maxlength="1500" placeholder="Describa brevemente su necesidad, proceso o desafío empresarial."></textarea>
+          <div class="contact-trap" aria-hidden="true"><label for="contact-website">Deje este campo vacío</label><input id="contact-website" name="website" tabindex="-1" autocomplete="off"></div>
+          <label class="contact-consent"><input id="contact-consent" type="checkbox" name="consent" required><span>Autorizo a DATA BI a utilizar estos datos para responder a mi solicitud y contactarme sobre los servicios de mi interés.</span></label>
+          <div id="contact-verification"></div>
+          <button class="button mint" id="contact-submit" type="submit" disabled><img src="assets/mail.svg" alt="">Enviar solicitud</button>
+          <p class="email-instruction" id="mail-status" role="status" aria-live="polite">Preparando el formulario de contacto…</p>
+          <noscript><p>Active JavaScript para enviar su solicitud desde la página.</p></noscript>
           <a href="mailto:malcom@data-bi.app" class="mail">malcom@data-bi.app</a>
         </form>
       </div>
