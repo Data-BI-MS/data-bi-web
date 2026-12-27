@@ -1404,3 +1404,6 @@ body:has(#hero-motion:checked) .hero-instagram:hover {transform:none;}
 }
 @media(max-width:360px){ .cookie-notice { padding:.8rem; } .cookie-notice p { font-size:.8rem; } .cookie-notice-actions button { font-size:.75rem; } }
 @media(prefers-reduced-motion:reduce){ .cookie-notice-actions button { transition:none; } }
+
+.market-illustration-note { color:#c0cad8; font-size:.78rem; margin:1rem 0 0; line-height:1.5; }
+#planes .price-note + .price-note {margin-top:.65rem;}
