@@ -405,8 +405,8 @@
             <label class="contact-consent"><input id="contact-privacy" type="checkbox" name="privacyAccepted" required><span>He leído la <a href="/privacidad.html" target="_blank" rel="noopener noreferrer">Política de privacidad</a> y autorizo el tratamiento de mis datos para responder a esta solicitud, gestionar el contacto y verificar que no sea automatizado.</span></label>
             <p class="contact-hint">No solicitamos autorización para publicidad. Para conocer, corregir, eliminar sus datos o revocar su autorización, escríbanos a <a href="mailto:malcom@data-bi.app">malcom@data-bi.app</a>. Consulte nuestra <a href="/cookies.html" target="_blank" rel="noopener noreferrer">Política de cookies</a>.</p>
           </fieldset>
-          <input type="hidden" name="termsVersion" value="2026-12-27-borrador-2">
-          <input type="hidden" name="privacyVersion" value="2026-12-27-borrador-2">
+          <input type="hidden" name="termsVersion" value="2026-12-27-borrador-3">
+          <input type="hidden" name="privacyVersion" value="2026-12-27-borrador-3">
           <div id="contact-verification"></div>
           <button class="button mint" id="contact-submit" type="submit" disabled><img src="assets/mail.svg" alt="">Enviar solicitud</button>
           <p class="email-instruction" id="mail-status" role="status" aria-live="polite">Marque ambas casillas para habilitar la verificación de seguridad.</p>
@@ -426,7 +426,7 @@
     <div class="wrap footer-legal" aria-label="Información legal">
       <a href="/terminos.html">Términos y condiciones</a>
       <a href="/privacidad.html">Política de privacidad</a>
-      <a href="/cookies.html">Política de cookies</a>
+      <a href="/cookies.html">Política de cookies</a><button type="button" class="cookie-settings" id="cookie-settings">Preferencias de cookies</button>
       <a href="mailto:malcom@data-bi.app">Solicitudes de privacidad</a>
     </div>
   </footer>
@@ -453,5 +453,17 @@
     <button type="button" id="copy-guide" class="button ink"><img src="assets/copy.svg" alt="">Copiar consulta</button>
     <p id="copy-status" role="status"></p>
   </dialog>
+<aside id="cookie-notice" class="cookie-notice" aria-labelledby="cookie-notice-title" hidden>
+  <div class="cookie-notice-copy">
+    <h2 id="cookie-notice-title">Cookies y privacidad</h2>
+    <p>Utilizamos tecnologías necesarias para la seguridad del sitio. No usamos cookies de publicidad ni analítica opcional en esta página. Puede guardar su preferencia o continuar sin hacerlo.</p>
+    <a href="/cookies.html">Consultar política de cookies</a>
+  </div>
+  <div class="cookie-notice-actions">
+    <button type="button" id="cookie-without-save">Continuar sin guardar</button>
+    <button type="button" id="cookie-save">Solo necesarias · Guardar</button>
+  </div>
+</aside>
+<script src="/cookie-notice.js" defer></script>
 </body>
 </html>

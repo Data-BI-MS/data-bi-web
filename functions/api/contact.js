@@ -1,6 +1,6 @@
 // Cloudflare Pages Function. Never include secrets or customer data in logs.
 const TO = 'malcom@data-bi.app';
-const LEGAL_VERSION = '2026-12-27-borrador-2';
+const LEGAL_VERSION = '2026-12-27-borrador-3';
 const TERMS_STATEMENT = 'He leído y acepto los Términos y condiciones de uso del sitio.';
 const PRIVACY_STATEMENT = 'He leído la Política de privacidad y autorizo el tratamiento de mis datos para responder a esta solicitud, gestionar el contacto y verificar que no sea automatizado.';
 const FROM = 'solicitudes@contact.data-bi.app';

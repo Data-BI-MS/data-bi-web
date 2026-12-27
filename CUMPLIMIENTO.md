@@ -27,3 +27,9 @@
 - Ley 1480 de 2011 y Ley 2439 de 2024 (protección al consumidor; revisar aplicación cuando se ofrezca y contrate electrónicamente).
 - Ley 23 de 1982 y Decisión Andina 351 de 1993 (derechos de autor).
 - No se declara cumplimiento absoluto: falta información y verificación operativa de proveedores, derechos, políticas y almacenamiento real.
+
+## Aviso de cookies y registro de origen
+- Se incorpora aviso informativo no bloqueante en las cuatro páginas. No se añade publicidad ni analítica; guardar la preferencia crea una cookie propia no vinculada al formulario, con versión, opción y fecha. Continuar sin guardar elimina esa preferencia. Debe revisarse la configuración de Cloudflare efectiva (Bot Fight, Turnstile pre-clearance, Zaraz y Web Analytics), incluidas cookies HttpOnly que el JS no puede inspeccionar.
+- El propietario indica que la página fue creada con ayuda de ChatGPT y las imágenes fueron generadas por IA. Los términos de OpenAI asignan al usuario los derechos que correspondan sobre la salida, sin garantizar exclusividad ni licencias de elementos de terceros: https://openai.com/policies/terms-of-use/. Conservar los archivos originales y conversaciones de generación; para archivos aportados o editados en Adobe Express, confirmar procedencia de los elementos originales. Se mantienen avisos de Lucide y LobeHub; no confundir licencias de código con permisos de marca.
+- Social card y favicon: verificar que los elementos derivan de los recursos autorizados. No hay autorización demostrada para afirmar derechos exclusivos sobre material puramente generado por IA. Las marcas de terceros deben revisarse antes de publicar.
+- Decreto 90 de 2018: si el prestador es persona natural, no está obligado a registrar sus bases en RNBD; si es sociedad o entidad sin ánimo de lucro, verificar activos totales superiores a 100.000 UVT. No exime de obligaciones de protección de datos.
