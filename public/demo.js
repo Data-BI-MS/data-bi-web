@@ -355,7 +355,12 @@ const contactForm = byId('contact-form');
 const contactSubmit = byId('contact-submit');
 const contactEmail = byId('contact-email');
 const contactPhone = byId('contact-phone');
+const contactTerms = byId('contact-terms');
+const contactPrivacy = byId('contact-privacy');
+const previewContact = location.hostname.endsWith('.pages.dev');
+const hasConsent = () => contactTerms.checked && contactPrivacy.checked;
 let contactWidget;
+let contactInitializing = false;
 let contactReady = false;
 let sendingContact = false;
 const setContactStatus = (message, state = '') => {
@@ -371,38 +376,74 @@ function validateChannel() {
 }
 contactEmail.addEventListener('input', validateChannel);
 contactPhone.addEventListener('input', validateChannel);
+function syncContact() {
+  if (!hasConsent()) {
+    contactReady = false;
+    contactSubmit.disabled = true;
+    if (contactWidget !== undefined && window.turnstile) {
+      window.turnstile.remove(contactWidget);
+      contactWidget = undefined;
+    }
+    setContactStatus('Marque ambas casillas para habilitar la verificación de seguridad.');
+    return;
+  }
+  if (previewContact) {
+    contactReady = true;
+    contactSubmit.disabled = false;
+    setContactStatus('Vista previa: use datos ficticios. No se envía ni se registra información personal.');
+    return;
+  }
+  if (contactWidget !== undefined || contactInitializing) return;
+  initContact();
+}
+contactTerms.addEventListener('change', syncContact);
+contactPrivacy.addEventListener('change', syncContact);
 async function initContact() {
+  contactInitializing = true;
   try {
     const response = await fetch('/api/contact', { cache: 'no-store' });
     const config = await response.json();
     if (!response.ok || !config.siteKey) throw Error('not configured');
-    const script = document.createElement('script');
-    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-    script.async = true;
-    script.onload = () => {
-      contactWidget = window.turnstile.render('#contact-verification', {
-        sitekey: config.siteKey, theme: 'auto', action: 'contact', appearance: 'interaction-only',
-        callback: () => { contactReady = true; contactSubmit.disabled = sendingContact; if (!mailStatus.dataset.state) setContactStatus('Su solicitud será enviada directamente a nuestro equipo.'); },
-        'expired-callback': () => { contactReady = false; contactSubmit.disabled = true; },
-        'error-callback': () => { contactReady = false; contactSubmit.disabled = true; setContactStatus('No fue posible verificar la conexión. Recargue la página o escríbanos directamente.', 'error'); }
+    if (!hasConsent()) return;
+    if (!window.turnstile) {
+      await new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.append(script);
       });
-    };
-    script.onerror = () => setContactStatus('No fue posible cargar la verificación. Puede escribirnos directamente.', 'error');
-    document.head.append(script);
+    }
+    if (!hasConsent()) return;
+    contactWidget = window.turnstile.render('#contact-verification', {
+      sitekey: config.siteKey, theme: 'auto', action: 'contact', appearance: 'interaction-only',
+      callback: () => { contactReady = hasConsent(); contactSubmit.disabled = !contactReady || sendingContact; if (contactReady) setContactStatus('Su solicitud será enviada directamente a nuestro equipo.'); },
+      'expired-callback': () => { contactReady = false; contactSubmit.disabled = true; },
+      'error-callback': () => { contactReady = false; contactSubmit.disabled = true; setContactStatus('No fue posible verificar la conexión. Recargue la página o escríbanos directamente.', 'error'); }
+    });
   } catch {
     setContactStatus('El envío directo aún no está disponible. Puede escribirnos directamente a malcom@data-bi.app.', 'error');
+  } finally {
+    contactInitializing = false;
   }
 }
 contactForm.addEventListener('submit', async event => {
   event.preventDefault();
   validateChannel();
-  if (!contactForm.reportValidity() || !contactReady || sendingContact) return;
+  if (!contactForm.reportValidity() || !hasConsent() || !contactReady || sendingContact) return;
+  if (previewContact) {
+    contactForm.reset(); syncContact();
+    setContactStatus('Prueba completada. No se enviaron ni guardaron datos.', 'success');
+    return;
+  }
   sendingContact = true;
   contactSubmit.disabled = true;
   contactForm.setAttribute('aria-busy', 'true');
   const fields = new FormData(contactForm);
   const data = Object.fromEntries(fields);
-  data.consent = byId('contact-consent').checked;
+  data.termsAccepted = contactTerms.checked;
+  data.privacyAccepted = contactPrivacy.checked;
   data.token = window.turnstile.getResponse(contactWidget);
   delete data['cf-turnstile-response'];
   setContactStatus('Enviando su solicitud…');
@@ -425,7 +466,11 @@ contactForm.addEventListener('submit', async event => {
     contactReady = false;
     contactSubmit.disabled = true;
     contactForm.removeAttribute('aria-busy');
-    window.turnstile.reset(contactWidget);
+    if (contactWidget !== undefined && window.turnstile) {
+      window.turnstile.remove(contactWidget);
+      contactWidget = undefined;
+    }
+    if (hasConsent()) syncContact();
   }
 });
-initContact();
+syncContact();

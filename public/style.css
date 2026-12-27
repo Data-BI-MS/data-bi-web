@@ -1348,3 +1348,26 @@ body:has(#hero-motion:checked) .hero-instagram:hover {transform:none;}
 @media (max-width:355px) {
   .market-sectors { grid-template-columns:1fr; }
 }
+
+
+/* Legal notices and forms */
+#contact-form .contact-legal{border:1px solid #dfbc5f45;border-radius:12px;padding:.9rem 1rem .65rem;margin:1.2rem 0;color:#e4e9f0;min-width:0}
+#contact-form .contact-legal legend{padding:0 .35rem;font-size:.83rem;color:#f0d58b;font-weight:600}
+#contact-form .contact-legal .contact-consent{margin:.65rem 0}
+.contact-legal a,.footer-legal a{color:#f0d58b;text-decoration:underline;text-underline-offset:3px}
+#contact-form .contact-legal .contact-hint{margin:.8rem 0 .2rem;font-size:.78rem}
+.footer-legal{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem 1.65rem;border-top:1px solid #dfbc5f28;padding:1.1rem 0 1.3rem;font-size:.85rem}
+.footer-legal a:hover{color:#fff}
+.legal-page{background:#111827;color:#e9edf3;min-height:100vh}
+.legal-header{border-bottom:1px solid #dfbc5f48;padding:1rem 0}
+.legal-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.legal-header .logo{color:#fff}
+.legal-header a,.legal-content a{color:#f0d58b;text-decoration:underline;text-underline-offset:3px}
+.legal-content{max-width:850px;margin:auto;padding:3.5rem 1.25rem 4rem;line-height:1.75}
+.legal-content h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.15;margin:.6rem 0 1rem;color:#fff}
+.legal-content h2{font-size:1.28rem;margin:1.75rem 0 .6rem;color:#f0d58b}
+.legal-content p,.legal-content li{color:#d9e1ed}
+.legal-content ul{padding-left:1.2rem}
+.legal-version{font-size:.85rem;color:#aebfd1}
+.legal-draft{padding:1rem 1.2rem;background:#211e17;border:1px solid #dfbc5f70;border-radius:12px;margin:1.25rem 0;color:#f0d58b}
+.legal-page .footer-legal{padding-inline:1rem}

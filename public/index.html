@@ -370,12 +370,12 @@
           <p class="contact-form-intro">Complete sus datos y nuestro equipo se pondrá en contacto con usted.</p>
           <div class="contact-fields">
             <div>
-              <label for="contact-name">Nombre completo <span>*</span></label>
-              <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Nombre y apellido">
+              <label for="contact-name">Nombre <span>*</span></label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Cómo podemos llamarle">
             </div>
             <div>
-              <label for="contact-company">Empresa <span>*</span></label>
-              <input id="contact-company" name="company" type="text" autocomplete="organization" required maxlength="120" placeholder="Nombre de la empresa">
+              <label for="contact-company">Empresa <span>(opcional)</span></label>
+              <input id="contact-company" name="company" type="text" autocomplete="organization" maxlength="120" placeholder="Nombre de la empresa">
             </div>
             <div>
               <label for="contact-email">Correo electrónico</label>
@@ -386,7 +386,7 @@
               <input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+57 300 000 0000" aria-describedby="contact-channel-hint">
             </div>
           </div>
-          <p id="contact-channel-hint" class="contact-hint">Indique al menos un medio de contacto: correo electrónico o teléfono.</p>
+          <p id="contact-channel-hint" class="contact-hint">Indique un medio de contacto: correo electrónico o teléfono. No es necesario proporcionar ambos.</p>
           <label for="interest">Me interesa <span>*</span></label>
           <div class="select-wrap">
             <select id="interest" name="interest" required>
@@ -397,12 +397,19 @@
             </select>
           </div>
           <label for="challenge">¿Qué le gustaría resolver? <span>(opcional)</span></label>
-          <textarea id="challenge" name="challenge" rows="4" maxlength="1500" placeholder="Describa brevemente su necesidad, proceso o desafío empresarial."></textarea>
+          <textarea id="challenge" name="challenge" rows="4" maxlength="1500" placeholder="Describa brevemente su necesidad empresarial. No incluya datos sensibles ni información de terceros."></textarea>
           <div class="contact-trap" aria-hidden="true"><label for="contact-website">Deje este campo vacío</label><input id="contact-website" name="website" tabindex="-1" autocomplete="off"></div>
-          <label class="contact-consent"><input id="contact-consent" type="checkbox" name="consent" required><span>Autorizo a DATA BI a utilizar estos datos para responder a mi solicitud y contactarme sobre los servicios de mi interés.</span></label>
+          <fieldset class="contact-legal">
+            <legend>Autorizaciones obligatorias</legend>
+            <label class="contact-consent"><input id="contact-terms" type="checkbox" name="termsAccepted" required><span>He leído y acepto los <a href="/terminos.html" target="_blank" rel="noopener noreferrer">Términos y condiciones</a> de uso del sitio.</span></label>
+            <label class="contact-consent"><input id="contact-privacy" type="checkbox" name="privacyAccepted" required><span>He leído la <a href="/privacidad.html" target="_blank" rel="noopener noreferrer">Política de privacidad</a> y autorizo el tratamiento de mis datos para responder a esta solicitud, gestionar el contacto y verificar que no sea automatizado.</span></label>
+            <p class="contact-hint">No solicitamos autorización para publicidad. Para conocer, corregir, eliminar sus datos o revocar su autorización, escríbanos a <a href="mailto:malcom@data-bi.app">malcom@data-bi.app</a>. Consulte nuestra <a href="/cookies.html" target="_blank" rel="noopener noreferrer">Política de cookies</a>.</p>
+          </fieldset>
+          <input type="hidden" name="termsVersion" value="2026-12-27-borrador-1">
+          <input type="hidden" name="privacyVersion" value="2026-12-27-borrador-1">
           <div id="contact-verification"></div>
           <button class="button mint" id="contact-submit" type="submit" disabled><img src="assets/mail.svg" alt="">Enviar solicitud</button>
-          <p class="email-instruction" id="mail-status" role="status" aria-live="polite">Preparando el formulario de contacto…</p>
+          <p class="email-instruction" id="mail-status" role="status" aria-live="polite">Marque ambas casillas para habilitar la verificación de seguridad.</p>
           <noscript><p>Active JavaScript para enviar su solicitud desde la página.</p></noscript>
           <a href="mailto:malcom@data-bi.app" class="mail">malcom@data-bi.app</a>
         </form>
@@ -416,12 +423,18 @@
       <a class="footer-instagram" href="https://www.instagram.com/databi_27/" target="_blank" rel="noopener noreferrer" aria-label="Síganos en Instagram, abre una nueva pestaña"><span class="instagram-icon" aria-hidden="true"></span><span>Síganos en Instagram</span></a>
       <a href="#inicio">Volver al inicio</a>
     </div>
+    <div class="wrap footer-legal" aria-label="Información legal">
+      <a href="/terminos.html">Términos y condiciones</a>
+      <a href="/privacidad.html">Política de privacidad</a>
+      <a href="/cookies.html">Política de cookies</a>
+      <a href="mailto:malcom@data-bi.app">Solicitudes de privacidad</a>
+    </div>
   </footer>
 
   <dialog id="sale-dialog" aria-labelledby="sale-title">
     <form id="sale-form">
       <h2 id="sale-title">Crear registro</h2>
-      <p>Ventas de junio · Simulación en COP</p>
+      <p>Ventas de junio · Simulación en COP. Use únicamente datos ficticios; no se envían ni se guardan en nuestros servidores.</p>
       <label>Cliente<input id="customer" required maxlength="34" autocomplete="off" value="Comercial del Río"></label>
       <label>Línea de producto<span class="select-wrap"><select id="category"><option>Herramientas</option><option>Pinturas</option><option>Eléctricos</option></select></span></label>
       <label>Venta sin IVA<input id="amount" type="number" inputmode="numeric" min="1" max="99999999" required value="6000000"></label>
@@ -432,7 +445,7 @@
   <dialog id="guide" aria-labelledby="guide-title">
     <form method="dialog"><button aria-label="Cerrar" class="close" type="submit"><img src="assets/x.svg" alt=""></button></form>
     <h2 id="guide-title">Prepara tu primer caso</h2>
-    <p>Describe una tarea. Copia la consulta y úsala en tu asistente de IA para obtener una ruta de trabajo.</p>
+    <p>Describe una tarea ficticia, sin datos personales ni confidenciales. La consulta se genera en este navegador; solo se comparte con otro asistente si tú decides copiarla allí.</p>
     <label for="task">Mi proceso y lo que me preocupa</label>
     <textarea id="task" rows="3" maxlength="850" placeholder="Cada viernes junto las ventas de tres sedes en Excel. Los totales no siempre coinciden con los de contabilidad."></textarea>
     <label for="prompt">Consulta para tu asistente</label>

@@ -1,5 +1,8 @@
 // Cloudflare Pages Function. Never include secrets or customer data in logs.
 const TO = 'malcom@data-bi.app';
+const LEGAL_VERSION = '2026-12-27-borrador-1';
+const TERMS_STATEMENT = 'He leído y acepto los Términos y condiciones de uso del sitio.';
+const PRIVACY_STATEMENT = 'He leído la Política de privacidad y autorizo el tratamiento de mis datos para responder a esta solicitud, gestionar el contacto y verificar que no sea automatizado.';
 const FROM = 'solicitudes@contact.data-bi.app';
 const interests = new Map([
  ['Definir por dónde empezar', 'Definir por dónde empezar'],
@@ -11,8 +14,8 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
  status, headers: {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}
 });
 const fail = (status, message) => json({ok:false,message},status);
-const configured = env => Boolean(env.CONTACT_EMAIL_TOKEN && env.CONTACT_ACCOUNT_ID && env.TURNSTILE_SECRET_KEY && env.TURNSTILE_SITE_KEY);
-const allowedHost = host => host === 'data-bi.app' || host === 'www.data-bi.app' || host === 'data-bi-web.pages.dev' || host.endsWith('.data-bi-web.pages.dev');
+const configured = env => Boolean(env.CONTACT_EMAIL_TOKEN && env.CONTACT_ACCOUNT_ID && env.TURNSTILE_SECRET_KEY && env.TURNSTILE_SITE_KEY && env.CONSENT_AUDIT && env.LEGAL_READY === LEGAL_VERSION);
+const allowedHost = host => host === 'data-bi.app' || host === 'www.data-bi.app';
 const field = (object,key,max) => typeof object[key] === 'string' && object[key].length <= max ? object[key].trim() : null;
 
 export function onRequestGet({env}) {
@@ -36,23 +39,34 @@ export async function onRequestPost({request,env}) {
  const name = field(data,'name',100), company = field(data,'company',120), email = field(data,'email',150),
   phone = field(data,'phone',30), interest = field(data,'interest',100), challenge = field(data,'challenge',1500),
   token = field(data,'token',2048);
- if (data.website || !name || !company || email === null || phone === null || challenge === null || !interests.has(interest) || data.consent !== true ||
+ if (data.website || !name || company === null || email === null || phone === null || challenge === null || !interests.has(interest) || (data.termsAccepted !== true || data.privacyAccepted !== true || data.termsVersion !== LEGAL_VERSION || data.privacyVersion !== LEGAL_VERSION) ||
   (!email && !phone) || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) ||
   (phone && (!/^[+\d\s().-]+$/.test(phone) || phone.replace(/\D/g,'').length < 7)) || !token)
   return fail(400,'Revise los datos obligatorios y el medio de contacto.');
  try {
   const verify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{
    method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({secret:env.TURNSTILE_SECRET_KEY,response:token,remoteip:request.headers.get('CF-Connecting-IP') || undefined})
+   body:JSON.stringify({secret:env.TURNSTILE_SECRET_KEY,response:token})
   });
   const verification = await verify.json();
   if (!verify.ok || !verification.success || verification.action !== 'contact' || verification.hostname !== url.hostname)
    return fail(403,'No fue posible verificar su solicitud. Intente nuevamente.');
+  const acceptanceId = crypto.randomUUID();
+  const acceptedAt = new Date().toISOString();
+  // Record each verified acceptance before sending the commercial message.
+  // No IP, user-agent, company, free text, or duplicated contact channel.
+  try {
+   const stored = await env.CONSENT_AUDIT.prepare(`INSERT INTO consent_audit
+    (id,accepted_at_utc,contact_name,contact_channel,contact_value,source_host,source_form,method,terms_accepted,privacy_accepted,terms_version,privacy_version,terms_statement,privacy_statement)
+    VALUES (?,?,?,?,?,?,?,?,1,1,?,?,?,?)`)
+    .bind(acceptanceId,acceptedAt,name,email ? 'email' : 'phone',email || phone,url.hostname,'contact','two_unchecked_checkboxes',LEGAL_VERSION,LEGAL_VERSION,TERMS_STATEMENT,PRIVACY_STATEMENT).run();
+   if (!stored.success) throw Error("audit write failed");
+  } catch { return fail(503,'No fue posible registrar las autorizaciones. Intente nuevamente.'); }
   const message = [
    'Nueva solicitud comercial recibida desde la página DATA BI.',
-   'Nombre: '+name,'Empresa: '+company,'Correo: '+(email || 'No indicado'),'Teléfono: '+(phone || 'No indicado'),
+   'Nombre: '+name,'Empresa: '+(company || 'No indicada'),'Correo: '+(email || 'No indicado'),'Teléfono: '+(phone || 'No indicado'),
    'Interés: '+interests.get(interest),'Necesidad empresarial:\n'+(challenge || 'No indicada'),
-   'Autorización para contacto: Sí','Origen: '+url.hostname,'Fecha (UTC): '+new Date().toISOString()
+   'Registro de aceptación: '+acceptanceId,'Términos y privacidad: aceptados · Versión '+LEGAL_VERSION,'Origen: '+url.hostname,'Fecha (UTC): '+acceptedAt
   ].join('\n\n');
   const response = await fetch('https://api.cloudflare.com/client/v4/accounts/'+encodeURIComponent(env.CONTACT_ACCOUNT_ID)+'/email/sending/send', {
     method:'POST',headers:{Authorization:'Bearer '+env.CONTACT_EMAIL_TOKEN,'Content-Type':'application/json'},
@@ -63,6 +77,6 @@ export async function onRequestPost({request,env}) {
   if (!response.ok || !result.success || !outcome ||
       ![...(outcome.delivered || []),...(outcome.queued || [])].includes(TO))
    return fail(502,'No fue posible confirmar el envío. Intente nuevamente o escríbanos directamente.');
-  return json({ok:true});
+  return json({ok:true,acceptanceId});
  } catch { return fail(502,'No fue posible confirmar el envío. Intente nuevamente o escríbanos directamente.'); }
 }

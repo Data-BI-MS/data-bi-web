@@ -1,0 +1,29 @@
+# Revisión de cumplimiento — rama de pruebas (27 de diciembre de 2026)
+
+**No desplegar a main.** Los documentos contienen campos de identidad y retención pendientes. La vista previa no envía ni registra información real.
+
+## Activación
+1. Confirmar identidad del responsable, NIT cuando corresponda, domicilio comercial, teléfono y canal para consultas y reclamos. Confirmar impuestos y condiciones de contratación.
+2. Aprobar textos, fecha de vigencia, plazos efectivos de conservación y supresión, y revisar contratos de transmisión internacional de Cloudflare y proveedor del correo.
+3. En Cloudflare D1 crear una base privada de auditoría independiente. Ejecutar `migrations/0001_consent_audit.sql`. Vincularla al proyecto Pages con nombre `CONSENT_AUDIT`; no compartir con entornos de desarrollo. Gestionar acceso por mínimo privilegio, backups y revisión de retención. No exponer consultas de auditoría al público.
+4. Publicar versiones definitivas, reemplazar el identificador de borrador de los documentos, formulario y servidor; conservar copia de cada versión exacta mediante commits inmutables y acceso restringido al registro. Configurar `LEGAL_READY` con la versión aprobada solo cuando todo esté verificado. Mantener las cuatro variables de contacto ya existentes.
+5. Hacer prueba controlada con datos ficticios: 2 casillas distintas, sin preselección; rechazo sin una; validación Turnstile; escritura D1 antes de correo; recepción con identificador; verificar recuperación y supresión conforme al procedimiento. Verificar configuración real de Cloudflare (cookies, bot management, analytics, Zaraz, pre-clearance, logs, Cloudflare DPA) y proveedor del buzón. No activar rastreo opcional antes de consentimiento.
+6. Aprobar conservación de evidencias y correos; documentar responsable de consultas, reclamos y seguridad. Verificar RNBD según naturaleza jurídica y activos (exención de registro no exime del resto de obligaciones).
+
+## Auditoría de recursos visuales
+
+| Activos (todos los grupos de imágenes del repositorio) | Evidencia / pendiente |
+|---|---|
+| experiencia-sectores.webp, data-bi-logo.webp, favicon-dbi.svg, favicon.svg | Usuario declara imágenes generadas por IA. Confirmar herramienta, términos aplicables al momento de generación y origen de logos/marcas de terceros; conservar comprobante o historial de generación. El SVG de favicon debe verificarse por separado. |
+| social-card.png | Verificar origen y componentes de la tarjeta social; incluye elementos de identidad visual. |
+| blocks.svg, chart-column.svg, chart-no-axes-combined.svg, chevron-down.svg, chevron-left.svg, chevron-right.svg, circle-check.svg, copy.svg, database.svg, globe.svg, handshake.svg, layers.svg, lock-keyhole.svg, mail.svg, map-pin.svg, menu.svg, pencil.svg, plus.svg, rotate-ccw.svg, search.svg, sparkles.svg, table-2.svg, trending-up.svg, users-round.svg, x.svg | Licencia local Lucide (lucide-license.txt), conservar atribuciones y comprobar origen de cada icono. |
+| claude-color.svg, gemini-color.svg, openai.svg | Licencia local LobeHub (lobehub-license.txt) para recursos del paquete; marcas de terceros requieren revisar lineamientos de marca y uso informativo no confusorio. |
+| DM Sans, Manrope, Roboto | Archivos de licencia incluidos; conservar avisos. |
+| Elementos decorativos CSS y gráficos de demo | Construidos en código; no se detectaron imágenes externas en código revisado. |
+
+## Normativa de referencia
+- Ley 1581 de 2012 y Decreto 1074 de 2015 (protección de datos, autorización, prueba, derechos y políticas).
+- Ley 527 de 1999 (mensajes de datos y valoración de su integridad).
+- Ley 1480 de 2011 y Ley 2439 de 2024 (protección al consumidor; revisar aplicación cuando se ofrezca y contrate electrónicamente).
+- Ley 23 de 1982 y Decisión Andina 351 de 1993 (derechos de autor).
+- No se declara cumplimiento absoluto: falta información y verificación operativa de proveedores, derechos, políticas y almacenamiento real.
