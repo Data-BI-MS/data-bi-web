@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const name = 'dbi_cookie_notice';
-  const version = '2026-12-27-v1';
+  const version = '2026-12-27-v2';
   const notice = document.getElementById('cookie-notice');
   const save = document.getElementById('cookie-save');
   const noSave = document.getElementById('cookie-without-save');
