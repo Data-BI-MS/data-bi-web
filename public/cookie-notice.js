@@ -31,5 +31,7 @@
     close();
   });
   settings.addEventListener('click', () => { show(); noSave.focus(); });
-  if (!getPreference()) show();
+  // The policy must be readable without the notice covering it. Visiting it is not consent.
+  const onCookiePolicy = /^\/cookies(?:\.html)?\/?$/.test(location.pathname);
+  if (!onCookiePolicy && !getPreference()) show();
 })();
