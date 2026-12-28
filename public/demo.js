@@ -378,7 +378,20 @@ function validateChannel() {
 }
 contactEmail.addEventListener('input', validateChannel);
 contactPhone.addEventListener('input', validateChannel);
+function readyToSend() {
+  if (!contactReady || sendingContact || !hasConsent()) return;
+  contactSubmit.disabled = true;
+  if (!byId('contact-name').value.trim()) return setContactStatus('Indique su nombre.');
+  if (!contactEmail.value.trim() && !contactPhone.value.trim()) return setContactStatus('Indique su correo o teléfono.');
+  if (contactEmail.value && (!contactEmail.validity.valid || !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(contactEmail.value))) return setContactStatus('Revise su correo electrónico.');
+  if (contactPhone.value.trim() && (contactPhone.value.replace(/\D/g,'').length < 7 || !/^[+\d\s().-]+$/.test(contactPhone.value)))
+    return setContactStatus('Revise su teléfono. Incluya al menos 7 dígitos.');
+  contactSubmit.disabled = false;
+  setContactStatus(previewContact ? 'Vista previa: use datos ficticios. No se enviará información.' : 'Verificación completada. Ya puede enviar su solicitud.', 'ready');
+}
+for (const field of [byId('contact-name'), contactEmail, contactPhone]) field.addEventListener('input', readyToSend);
 function syncContact() {
+  if (sendingContact) return;
   if (!hasConsent()) {
     contactReady = false;
     contactSubmit.disabled = true;
@@ -386,13 +399,15 @@ function syncContact() {
       window.turnstile.remove(contactWidget);
       contactWidget = undefined;
     }
-    setContactStatus('Marque ambas casillas para habilitar la verificación de seguridad.');
+    setContactStatus(contactTerms.checked ? 'Falta autorizar el tratamiento de sus datos.'
+      : contactPrivacy.checked ? 'Falta aceptar los términos y condiciones.'
+      : 'Marque las dos casillas para iniciar la verificación de seguridad.');
     return;
   }
+  setContactStatus('Verificando seguridad…', 'loading');
   if (previewContact) {
     contactReady = true;
-    contactSubmit.disabled = false;
-    setContactStatus('Vista previa: use datos ficticios. No se envía ni se registra información personal.');
+    readyToSend();
     return;
   }
   if (contactWidget !== undefined || contactInitializing) return;
@@ -405,11 +420,12 @@ contactRetry.addEventListener('click', () => {
   contactRetry.hidden = true;
   contactReady = false;
   contactSubmit.disabled = true;
-  setContactStatus('Verificando la conexión…');
-  if (contactWidget !== undefined && window.turnstile) window.turnstile.reset(contactWidget);
-  else initContact();
+  if (contactWidget !== undefined && window.turnstile) window.turnstile.remove(contactWidget);
+  contactWidget = undefined;
+  syncContact();
 });
 function verificationProblem(message) {
+  if (!hasConsent() || sendingContact) return;
   contactReady = false; contactSubmit.disabled = true;
   setContactStatus(message, 'verification-error');
   contactRetry.hidden = !hasConsent();
@@ -417,7 +433,7 @@ function verificationProblem(message) {
 async function initContact() {
   contactInitializing = true;
   try {
-    const response = await fetch('/api/contact', { cache: 'no-store' });
+    const response = await fetch('/api/contact', { cache: 'no-store', signal: AbortSignal.timeout?.(15000) });
     const config = await response.json();
     if (!response.ok || !config.siteKey) throw Error('not configured');
     if (!hasConsent()) return;
@@ -426,20 +442,25 @@ async function initContact() {
         const script = document.createElement('script');
         script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
         script.async = true;
-        script.onload = resolve;
-        script.onerror = reject;
+        const timer = setTimeout(() => { script.remove(); reject(Error('timeout')); }, 15000);
+        script.onload = () => { clearTimeout(timer); resolve(); };
+        script.onerror = () => { clearTimeout(timer); script.remove(); reject(Error('load')); };
         document.head.append(script);
       });
     }
     if (!hasConsent()) return;
     contactWidget = window.turnstile.render('#contact-verification', {
       sitekey: config.siteKey, theme: 'auto', action: 'contact', appearance: 'interaction-only',
-      callback: () => { contactReady = hasConsent(); contactSubmit.disabled = !contactReady || sendingContact; if (contactReady) setContactStatus('Su solicitud será enviada directamente a nuestro equipo.'); },
+      callback: () => { contactReady = hasConsent(); readyToSend(); },
+      'before-interactive-callback': () => {
+        if (hasConsent()) setContactStatus('Complete la verificación de Cloudflare que aparece a continuación.', 'challenge');
+      },
+      'timeout-callback': () => verificationProblem('Se agotó el tiempo. Reintente la verificación.'),
       'expired-callback': () => verificationProblem('La verificación de seguridad venció. Reintente sin perder los datos del formulario.'),
       'error-callback': () => verificationProblem('No fue posible verificar la conexión. Puede reintentar o escribirnos directamente; sus datos siguen en el formulario.')
     });
   } catch {
-    setContactStatus('El envío directo aún no está disponible. Puede escribirnos directamente a malcom@data-bi.app.', 'error');
+    verificationProblem('No pudimos iniciar la verificación. Reintente o escriba a malcom@data-bi.app.');
   } finally {
     contactInitializing = false;
   }
@@ -448,12 +469,15 @@ contactForm.addEventListener('submit', async event => {
   event.preventDefault();
   validateChannel();
   if (!contactForm.reportValidity() || !hasConsent() || !contactReady || sendingContact) return;
+  readyToSend();
+  if (contactSubmit.disabled) return;
   if (previewContact) {
     contactForm.reset(); syncContact();
     setContactStatus('Prueba completada. No se enviaron ni guardaron datos.', 'success');
     return;
   }
   sendingContact = true;
+  contactTerms.disabled = contactPrivacy.disabled = true;
   contactSubmit.disabled = true;
   contactForm.setAttribute('aria-busy', 'true');
   const fields = new FormData(contactForm);
@@ -462,7 +486,7 @@ contactForm.addEventListener('submit', async event => {
   data.privacyAccepted = contactPrivacy.checked;
   data.token = window.turnstile.getResponse(contactWidget);
   delete data['cf-turnstile-response'];
-  setContactStatus('Enviando su solicitud…');
+  setContactStatus('Enviando su solicitud…', 'loading');
   try {
     const response = await fetch('/api/contact', {
       method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)
@@ -479,6 +503,7 @@ contactForm.addEventListener('submit', async event => {
     setContactStatus('No pudimos confirmar el envío. Conserve sus datos e intente de nuevo o escríbanos directamente.', 'error');
   } finally {
     sendingContact = false;
+    contactTerms.disabled = contactPrivacy.disabled = false;
     contactReady = false;
     contactSubmit.disabled = true;
     contactForm.removeAttribute('aria-busy');
@@ -486,7 +511,7 @@ contactForm.addEventListener('submit', async event => {
       window.turnstile.remove(contactWidget);
       contactWidget = undefined;
     }
-    if (hasConsent()) syncContact();
+    if (hasConsent()) { contactRetry.hidden = false; mailStatus.textContent += ' Reintente la verificación para volver a enviar.'; }
   }
 });
 syncContact();

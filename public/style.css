@@ -1411,3 +1411,20 @@ body:has(#hero-motion:checked) .hero-instagram:hover {transform:none;}
 #contact-form .contact-retry {display:block; width:max-content; max-width:100%; background:transparent; border:1px solid currentColor; border-radius:8px; padding:.55rem .85rem; color:var(--hero-copy); font:inherit; cursor:pointer; margin:0 0 .8rem;}
 #contact-form .contact-retry[hidden] {display:none;}
 #contact-form .contact-retry:focus-visible {outline:2px solid currentColor; outline-offset:3px;}
+
+/* Keep the form controls clear even when visitors leave the cookie notice open. */
+.cookie-notice.below-contact {
+  position:static; margin:1rem auto; width:min(725px,calc(100% - 32px));
+}
+#contact-form #mail-status { margin:0 0 .8rem; line-height:1.45; }
+#contact-form #mail-status:is([data-state="loading"],[data-state="challenge"],[data-state="verification-error"]) { color:#f4d68d; }
+#contact-form #mail-status[data-state="ready"] { color:#b2edc8; }
+#contact-form #mail-status[data-state="loading"]::before {
+  content:""; display:inline-block; width:.85em; height:.85em; margin-right:.6em;
+  border:2px solid currentColor; border-right-color:transparent; border-radius:50%; vertical-align:-.1em;
+  animation:contact-spin .85s linear infinite;
+}
+@keyframes contact-spin { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) {
+  #contact-form #mail-status[data-state="loading"]::before { animation:none; }
+}
