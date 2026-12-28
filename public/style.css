@@ -1348,3 +1348,75 @@ body:has(#hero-motion:checked) .hero-instagram:hover {transform:none;}
 @media (max-width:355px) {
   .market-sectors { grid-template-columns:1fr; }
 }
+
+
+/* Legal notices and forms */
+#contact-form .contact-legal{border:1px solid #dfbc5f45;border-radius:12px;padding:.9rem 1rem .65rem;margin:1.2rem 0;color:#e4e9f0;min-width:0}
+#contact-form .contact-legal legend{padding:0 .35rem;font-size:.83rem;color:#f0d58b;font-weight:600}
+#contact-form .contact-legal .contact-consent{margin:.65rem 0}
+.contact-legal a,.footer-legal a{color:#f0d58b;text-decoration:underline;text-underline-offset:3px}
+#contact-form .contact-legal .contact-hint{margin:.8rem 0 .2rem;font-size:.78rem}
+.footer-legal{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem 1.65rem;border-top:1px solid #dfbc5f28;padding:1.1rem 0 1.3rem;font-size:.85rem}
+.footer-legal a:hover{color:#fff}
+.legal-page{background:#111827;color:#e9edf3;min-height:100vh}
+.legal-header{border-bottom:1px solid #dfbc5f48;padding:1rem 0}
+.legal-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.legal-header .logo{color:#fff}
+.legal-header a,.legal-content a{color:#f0d58b;text-decoration:underline;text-underline-offset:3px}
+.legal-content{max-width:850px;margin:auto;padding:3.5rem 1.25rem 4rem;line-height:1.75}
+.legal-content h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.15;margin:.6rem 0 1rem;color:#fff}
+.legal-content h2{font-size:1.28rem;margin:1.75rem 0 .6rem;color:#f0d58b}
+.legal-content p,.legal-content li{color:#d9e1ed}
+.legal-content ul{padding-left:1.2rem}
+.legal-version{font-size:.85rem;color:#aebfd1}
+.legal-draft{padding:1rem 1.2rem;background:#211e17;border:1px solid #dfbc5f70;border-radius:12px;margin:1.25rem 0;color:#f0d58b}
+.legal-page .footer-legal{padding-inline:1rem}
+
+/* First-party cookie preference notice: no consent wall or tracking. */
+.cookie-notice[hidden] { display:none!important; }
+.cookie-notice {
+  position:fixed; z-index:200; right:clamp(12px,2.8vw,40px); bottom:clamp(12px,2.8vw,32px);
+  width:min(725px,calc(100% - 24px)); padding:1.45rem 1.6rem;
+  display:grid; grid-template-columns:44px minmax(0,1fr) 170px; align-items:center; gap:1.15rem;
+  background:linear-gradient(125deg,#192536 0%,#111a28 65%); color:#f5f6fa;
+  border:1px solid #dabb6a55; border-radius:16px;
+  box-shadow:0 18px 55px #0008,0 1px 0 #e8c66c18 inset;
+}
+.cookie-notice-emblem { align-self:start; display:grid; place-items:center; width:44px; height:44px; background:#dfbc5f13; border:1px solid #dabb6a42; border-radius:12px; }
+.cookie-notice-emblem img { width:22px; height:22px; filter: invert(77%) sepia(32%) saturate(650%) hue-rotate(358deg) brightness(103%); }
+.cookie-notice-copy { min-width:0; }
+.cookie-notice h2 { margin:0 0 .45rem; font-size:1.13rem; font-weight:700; line-height:1.3; color:#f8f5ee; letter-spacing:-.02em; }
+.cookie-notice p { margin:0 0 .55rem; font-size:.86rem; line-height:1.6; color:#d5dde7; }
+.cookie-notice a { font-size:.8rem; font-weight:600; text-decoration:underline; text-underline-offset:3px; color:#e6c66e; }
+.cookie-notice-actions { display:flex; flex-direction:column; align-items:stretch; gap:.5rem; padding-left:1.05rem; border-left:1px solid #dabb6a2e; }
+.cookie-notice-actions button { min-height:42px; padding:.65rem .65rem; border:1px solid #dbba6250; border-radius:8px; background:transparent; color:#e9dfc6; cursor:pointer; font:inherit; font-weight:600; font-size:.8rem; line-height:1.25; transition:background .18s,border-color .18s; }
+.cookie-notice-actions #cookie-save { border-color:#e4c16f; background:linear-gradient(115deg,#e8cd80,#d6ad52); color:#111827; font-size:.88rem; font-weight:700; box-shadow:0 2px 8px #0003; }
+.cookie-notice-actions #cookie-save:hover { background:#f1d88f; }
+.cookie-notice-actions #cookie-without-save:hover { background:#dabb6a12; border-color:#dabb6a85; }
+.cookie-notice-actions button:focus-visible,.cookie-settings:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+.cookie-settings { font:inherit; color:#f0d58b; background:none; border:0; padding:0; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+@media(max-width:700px){
+  .cookie-notice { grid-template-columns:38px minmax(0,1fr); gap:.65rem  .85rem; padding:1rem; }
+  .cookie-notice-emblem { width:38px; height:38px; }
+  .cookie-notice-emblem img { width:19px; height:19px; }
+  .cookie-notice-actions { grid-column:1/-1; padding: .65rem 0 0; border-left:0; border-top:1px solid #dabb6a2e; flex-direction:row; }
+  .cookie-notice-actions button { flex:1; min-width:0; }
+}
+@media(max-width:360px){ .cookie-notice { padding:.8rem; } .cookie-notice p { font-size:.8rem; } .cookie-notice-actions button { font-size:.75rem; } }
+@media(prefers-reduced-motion:reduce){ .cookie-notice-actions button { transition:none; } }
+
+.market-illustration-note { color:#c0cad8; font-size:.78rem; margin:1rem 0 0; line-height:1.5; }
+#planes .price-note + .price-note {margin-top:.65rem;}
+
+#contact-form .contact-retry {display:block; width:max-content; max-width:100%; background:transparent; border:1px solid currentColor; border-radius:8px; padding:.55rem .85rem; color:var(--hero-copy); font:inherit; cursor:pointer; margin:0 0 .8rem;}
+#contact-form .contact-retry[hidden] {display:none;}
+#contact-form .contact-retry:focus-visible {outline:2px solid currentColor; outline-offset:3px;}
+
+.direct-mail{min-width:0;border:1px solid #ffffff36;background:#ffffff08;padding:clamp(1.2rem,3vw,2.35rem);border-radius:20px;color:white}
+.direct-mail h3{font-size:1.08rem;color:#e7cb86;margin:0 0 .45rem}
+.direct-mail .mail-address{display:inline-block;font-size:clamp(1.16rem,2.25vw,1.9rem);font-weight:650;color:white;overflow-wrap:anywhere}
+.mail-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin:1.5rem 0 .8rem}
+#mail-copy{color:#f2d899;background:none;border:0;padding:.6rem 0;cursor:pointer;font:inherit;text-decoration:underline;text-underline-offset:4px}
+#mail-feedback{font-size:.92rem;color:#f2d899}
+.direct-mail p{color:#dbe1eb;font-size:.9rem;line-height:1.6;margin:.75rem 0 0}
+.direct-mail p a{color:white;text-decoration:underline;text-underline-offset:3px}

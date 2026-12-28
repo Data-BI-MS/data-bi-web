@@ -349,83 +349,22 @@ byId('copy-guide').addEventListener('click', async () => {
   }
 });
 
-const interest = byId('interest');
-const mailStatus = byId('mail-status');
-const contactForm = byId('contact-form');
-const contactSubmit = byId('contact-submit');
-const contactEmail = byId('contact-email');
-const contactPhone = byId('contact-phone');
-let contactWidget;
-let contactReady = false;
-let sendingContact = false;
-const setContactStatus = (message, state = '') => {
-  mailStatus.textContent = message;
-  mailStatus.dataset.state = state;
-};
-document.querySelectorAll('[data-plan]').forEach(link => link.addEventListener('click', () => {
-  interest.value = link.dataset.plan;
+const address = document.querySelector('.mail-address');
+const mailCopy = byId('mail-copy');
+const mailCompose = byId('mail-compose');
+const defaultMail = mailCompose.href;
+document.querySelectorAll('a[href="#demo"]').forEach(link => link.addEventListener('click', () => {
+  mailCompose.href = link.dataset.plan ? address.href + '?subject=' + encodeURIComponent('Consulta sobre ' + link.dataset.plan) : defaultMail;
 }));
-function validateChannel() {
-  contactEmail.setCustomValidity(!contactEmail.value.trim() && !contactPhone.value.trim()
-    ? 'Indique un correo electrónico o un teléfono de contacto.' : '');
-}
-contactEmail.addEventListener('input', validateChannel);
-contactPhone.addEventListener('input', validateChannel);
-async function initContact() {
+mailCopy.hidden = false;
+mailCopy.addEventListener('click', async () => {
+  const feedback = byId('mail-feedback');
   try {
-    const response = await fetch('/api/contact', { cache: 'no-store' });
-    const config = await response.json();
-    if (!response.ok || !config.siteKey) throw Error('not configured');
-    const script = document.createElement('script');
-    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-    script.async = true;
-    script.onload = () => {
-      contactWidget = window.turnstile.render('#contact-verification', {
-        sitekey: config.siteKey, theme: 'auto', action: 'contact', appearance: 'interaction-only',
-        callback: () => { contactReady = true; contactSubmit.disabled = sendingContact; if (!mailStatus.dataset.state) setContactStatus('Su solicitud será enviada directamente a nuestro equipo.'); },
-        'expired-callback': () => { contactReady = false; contactSubmit.disabled = true; },
-        'error-callback': () => { contactReady = false; contactSubmit.disabled = true; setContactStatus('No fue posible verificar la conexión. Recargue la página o escríbanos directamente.', 'error'); }
-      });
-    };
-    script.onerror = () => setContactStatus('No fue posible cargar la verificación. Puede escribirnos directamente.', 'error');
-    document.head.append(script);
+    await navigator.clipboard.writeText(address.textContent.trim());
+    feedback.textContent = 'Dirección copiada.';
   } catch {
-    setContactStatus('El envío directo aún no está disponible. Puede escribirnos directamente a malcom@data-bi.app.', 'error');
-  }
-}
-contactForm.addEventListener('submit', async event => {
-  event.preventDefault();
-  validateChannel();
-  if (!contactForm.reportValidity() || !contactReady || sendingContact) return;
-  sendingContact = true;
-  contactSubmit.disabled = true;
-  contactForm.setAttribute('aria-busy', 'true');
-  const fields = new FormData(contactForm);
-  const data = Object.fromEntries(fields);
-  data.consent = byId('contact-consent').checked;
-  data.token = window.turnstile.getResponse(contactWidget);
-  delete data['cf-turnstile-response'];
-  setContactStatus('Enviando su solicitud…');
-  try {
-    const response = await fetch('/api/contact', {
-      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)
-    });
-    const result = await response.json();
-    if (!response.ok || result.ok !== true) {
-      setContactStatus(result.message || 'No fue posible enviar su solicitud. Intente nuevamente.', 'error');
-      return;
-    }
-    contactForm.reset();
-    contactEmail.setCustomValidity('');
-    setContactStatus('Solicitud enviada correctamente. Gracias por contactarnos; nuestro equipo se comunicará con usted.', 'success');
-  } catch {
-    setContactStatus('No pudimos confirmar el envío. Conserve sus datos e intente de nuevo o escríbanos directamente.', 'error');
-  } finally {
-    sendingContact = false;
-    contactReady = false;
-    contactSubmit.disabled = true;
-    contactForm.removeAttribute('aria-busy');
-    window.turnstile.reset(contactWidget);
+    const selection = window.getSelection();
+    selection?.selectAllChildren(address);
+    feedback.textContent = 'Copie la dirección seleccionada desde su dispositivo.';
   }
 });
-initContact();
