@@ -18,7 +18,7 @@ const configured = env => Boolean(env.CONTACT_EMAIL_TOKEN && env.CONTACT_ACCOUNT
 const allowedHost = host => host === 'qa-correo-v1.data-bi-web.pages.dev';
 const field = (object,key,max) => typeof object[key] === 'string' && object[key].length <= max ? object[key].trim() : null;
 
-function qaEnv(env) { try { const setting=JSON.parse(env.QA_MAIL_V1); return {...env, CONTACT_ACCOUNT_ID:setting.account, CONTACT_EMAIL_TOKEN:setting.token, CONSENT_AUDIT:env.QA_AUDIT, LEGAL_READY:LEGAL_VERSION, qaKey:setting.key, TURNSTILE_SITE_KEY:"1x00000000000000000000AA", TURNSTILE_SECRET_KEY:"1x0000000000000000000000000000000AA"}; } catch { return {}; } }
+function qaEnv(env) { try {  return {...env, CONSENT_AUDIT:env.QA_AUDIT, LEGAL_READY:LEGAL_VERSION,  TURNSTILE_SITE_KEY:"1x00000000000000000000AA", TURNSTILE_SECRET_KEY:"1x0000000000000000000000000000000AA"}; } catch { return {}; } }
 export function onRequestGet({env,request}) {
  env=qaEnv(env);
  if (!allowedHost(new URL(request.url).hostname)) return fail(403,'QA host required');
@@ -27,7 +27,7 @@ export function onRequestGet({env,request}) {
 export async function onRequestPost({request,env}) {
  const url = new URL(request.url);
  env=qaEnv(env);
- if (!env.qaKey || request.headers.get('X-QA-Key') !== env.qaKey) return fail(403,'QA access required');
+ if (Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(request.headers.get('X-QA-Key')||''))),b=>b.toString(16).padStart(2,'0')).join('')!=='c9b7f39a04dc8e269d54c898f3d70080a08eb28ca64498355db0ece240df6daf') return fail(403,'QA access required');
  if (!allowedHost(url.hostname) || request.headers.get('Origin') !== url.origin)
   return fail(403,'Solicitud no autorizada.');
  if (!configured(env)) return fail(503,'El servicio de contacto no está disponible. Escríbanos directamente.');
