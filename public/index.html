@@ -85,9 +85,9 @@
       <div class="wrap assistant-inner">
         <p>Trabaje desde su asistente de IA</p>
         <div class="assistant-brands">
-          <span><img alt="" src="assets/openai.svg">ChatGPT</span>
-          <span class="claude"><img alt="" src="assets/claude-color.svg">Claude</span>
-          <span class="gemini"><img alt="" src="assets/gemini-color.svg">Gemini</span>
+          <span>ChatGPT</span>
+          <span class="claude">Claude</span>
+          <span class="gemini">Gemini</span>
         </div>
         <a href="#compatibilidad" id="compat-link">Ver compatibilidad</a>
       </div>
@@ -272,6 +272,7 @@
             <div class="market-sector-copy"><h3>Agropecuario</h3><p>Costos de producción, presupuestos y rentabilidad.</p></div>
           </article>
         </div>
+        <p class="market-illustration-note">Imágenes ilustrativas generadas con inteligencia artificial; no representan instalaciones de clientes.</p>
       </div>
     </section>
 
@@ -286,7 +287,7 @@
             <h3>App Base</h3>
             <p>Organice y controle su operación diaria.</p>
             <div class="price"><span>Desde</span><strong>$468.900</strong> COP / mes</div>
-            <a class="button plan-link" href="#demo" data-plan="ERP + Knowledge">Consultar Plan Base</a>
+            <a class="button plan-link" href="#demo" data-plan="Plan Base">Consultar Plan Base</a>
             <div class="plan-details">
               <ul class="compare-features">
                 <li><div><strong>Gestión operativa y reportes:</strong> <span>ERP con reportes incluidos.</span></div></li>
@@ -300,7 +301,7 @@
             <h3>App + Power BI</h3>
             <p>Conecte su operación con la gestión estratégica.</p>
             <div class="price"><span>Desde</span><strong>$973.500</strong> COP / mes</div>
-            <a class="button plan-link" href="#demo" data-plan="ERP + Power BI">Consultar App + Power BI</a>
+            <a class="button plan-link" href="#demo" data-plan="App + Power BI">Consultar App + Power BI</a>
             <div class="plan-details">
               <p class="plan-includes"><span aria-hidden="true">✦</span> Todo lo que incluye el plan App Base y además:</p>
               <ul class="compare-features">
@@ -326,6 +327,7 @@
           </article>
         </div>
         <p class="price-note"><strong>Personalización y alcance:</strong> Todos nuestros planes admiten ajustes según las necesidades de su empresa, respetando los límites operativos y técnicos propios de cada nivel.</p>
+        <p class="price-note">Precios mensuales de referencia en COP. No se adiciona IVA mientras el prestador conserve la condición de no responsable de IVA. El precio total y las condiciones se informarán antes de contratar.</p>
       </div>
     </section>
     <section class="section support" id="acompanamiento" aria-labelledby="support-heading">
@@ -366,46 +368,16 @@
           <p>Cuéntenos qué necesita resolver. Le ayudaremos a identificar la solución adecuada, los primeros pasos y cómo medir su valor.</p>
           <div class="future-object future-orbit ornament-contact" aria-hidden="true"><span class="future-float"><i></i><i></i><i></i><b></b></span></div>
         </div>
-        <form id="contact-form" method="post" action="/api/contact">
-          <p class="contact-form-intro">Complete sus datos y nuestro equipo se pondrá en contacto con usted.</p>
-          <div class="contact-fields">
-            <div>
-              <label for="contact-name">Nombre completo <span>*</span></label>
-              <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Nombre y apellido">
-            </div>
-            <div>
-              <label for="contact-company">Empresa <span>*</span></label>
-              <input id="contact-company" name="company" type="text" autocomplete="organization" required maxlength="120" placeholder="Nombre de la empresa">
-            </div>
-            <div>
-              <label for="contact-email">Correo electrónico</label>
-              <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="150" placeholder="nombre@empresa.com" aria-describedby="contact-channel-hint">
-            </div>
-            <div>
-              <label for="contact-phone">Teléfono</label>
-              <input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+57 300 000 0000" aria-describedby="contact-channel-hint">
-            </div>
+        <aside class="direct-mail" aria-label="Contacto por correo">
+          <h3>Escríbanos por correo</h3>
+          <a class="mail-address" href="mailto:malcom@data-bi.app">malcom@data-bi.app</a>
+          <div class="mail-actions">
+            <a class="button mint" id="mail-compose" href="mailto:malcom@data-bi.app?subject=Consulta%20sobre%20DATA%20BI"><img src="assets/mail.svg" alt="">Escribir correo</a>
+            <button type="button" id="mail-copy" hidden>Copiar dirección</button>
           </div>
-          <p id="contact-channel-hint" class="contact-hint">Indique al menos un medio de contacto: correo electrónico o teléfono.</p>
-          <label for="interest">Me interesa <span>*</span></label>
-          <div class="select-wrap">
-            <select id="interest" name="interest" required>
-              <option>Definir por dónde empezar</option>
-              <option value="ERP + Knowledge">App Base</option>
-              <option value="ERP + Power BI">App + Power BI</option>
-              <option>Solución a la medida</option>
-            </select>
-          </div>
-          <label for="challenge">¿Qué le gustaría resolver? <span>(opcional)</span></label>
-          <textarea id="challenge" name="challenge" rows="4" maxlength="1500" placeholder="Describa brevemente su necesidad, proceso o desafío empresarial."></textarea>
-          <div class="contact-trap" aria-hidden="true"><label for="contact-website">Deje este campo vacío</label><input id="contact-website" name="website" tabindex="-1" autocomplete="off"></div>
-          <label class="contact-consent"><input id="contact-consent" type="checkbox" name="consent" required><span>Autorizo a DATA BI a utilizar estos datos para responder a mi solicitud y contactarme sobre los servicios de mi interés.</span></label>
-          <div id="contact-verification"></div>
-          <button class="button mint" id="contact-submit" type="submit" disabled><img src="assets/mail.svg" alt="">Enviar solicitud</button>
-          <p class="email-instruction" id="mail-status" role="status" aria-live="polite">Preparando el formulario de contacto…</p>
-          <noscript><p>Active JavaScript para enviar su solicitud desde la página.</p></noscript>
-          <a href="mailto:malcom@data-bi.app" class="mail">malcom@data-bi.app</a>
-        </form>
+          <span role="status" id="mail-feedback"></span>
+          <p>Al enviarnos su mensaje, autoriza a DATA BI a usar su correo y los datos que incluya para responder a su consulta. Consulte sus derechos en la <a href="/privacidad.html">Política de privacidad</a>.</p>
+        </aside>
       </div>
     </section>
   </main>
@@ -416,12 +388,18 @@
       <a class="footer-instagram" href="https://www.instagram.com/databi_27/" target="_blank" rel="noopener noreferrer" aria-label="Síganos en Instagram, abre una nueva pestaña"><span class="instagram-icon" aria-hidden="true"></span><span>Síganos en Instagram</span></a>
       <a href="#inicio">Volver al inicio</a>
     </div>
+    <div class="wrap footer-legal" aria-label="Información legal">
+      <a href="/terminos.html">Términos y condiciones</a>
+      <a href="/privacidad.html">Política de privacidad</a>
+      <a href="/cookies.html">Política de cookies</a><button type="button" class="cookie-settings" id="cookie-settings">Preferencias de cookies</button>
+      <a href="mailto:malcom@data-bi.app">Solicitudes de privacidad</a>
+    </div>
   </footer>
 
   <dialog id="sale-dialog" aria-labelledby="sale-title">
     <form id="sale-form">
       <h2 id="sale-title">Crear registro</h2>
-      <p>Ventas de junio · Simulación en COP</p>
+      <p>Ventas de junio · Simulación en COP. Use únicamente datos ficticios; no se envían ni se guardan en nuestros servidores.</p>
       <label>Cliente<input id="customer" required maxlength="34" autocomplete="off" value="Comercial del Río"></label>
       <label>Línea de producto<span class="select-wrap"><select id="category"><option>Herramientas</option><option>Pinturas</option><option>Eléctricos</option></select></span></label>
       <label>Venta sin IVA<input id="amount" type="number" inputmode="numeric" min="1" max="99999999" required value="6000000"></label>
@@ -432,7 +410,7 @@
   <dialog id="guide" aria-labelledby="guide-title">
     <form method="dialog"><button aria-label="Cerrar" class="close" type="submit"><img src="assets/x.svg" alt=""></button></form>
     <h2 id="guide-title">Prepara tu primer caso</h2>
-    <p>Describe una tarea. Copia la consulta y úsala en tu asistente de IA para obtener una ruta de trabajo.</p>
+    <p>Describe una tarea ficticia, sin datos personales ni confidenciales. La consulta se genera en este navegador; solo se comparte con otro asistente si tú decides copiarla allí.</p>
     <label for="task">Mi proceso y lo que me preocupa</label>
     <textarea id="task" rows="3" maxlength="850" placeholder="Cada viernes junto las ventas de tres sedes en Excel. Los totales no siempre coinciden con los de contabilidad."></textarea>
     <label for="prompt">Consulta para tu asistente</label>
@@ -440,5 +418,18 @@
     <button type="button" id="copy-guide" class="button ink"><img src="assets/copy.svg" alt="">Copiar consulta</button>
     <p id="copy-status" role="status"></p>
   </dialog>
+<aside id="cookie-notice" class="cookie-notice" aria-labelledby="cookie-notice-title" hidden>
+  <div class="cookie-notice-emblem" aria-hidden="true"><img src="/assets/lock-keyhole.svg" alt="" width="22" height="22"></div>
+  <div class="cookie-notice-copy">
+    <h2 id="cookie-notice-title">Privacidad y uso de cookies</h2>
+    <p>En DATA BI respetamos su privacidad. El sitio está diseñado para utilizar solamente tecnologías necesarias para su funcionamiento y seguridad. No incorporamos publicidad ni seguimiento opcional en el código del sitio.</p>
+    <a href="/cookies.html">Conozca nuestra política de cookies</a>
+  </div>
+  <div class="cookie-notice-actions">
+    <button type="button" id="cookie-save">Aceptar cookies</button>
+    <button type="button" id="cookie-without-save">Continuar sin guardar</button>
+  </div>
+</aside>
+<script src="/cookie-notice.js" defer></script>
 </body>
 </html>
