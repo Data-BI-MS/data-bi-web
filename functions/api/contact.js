@@ -1,6 +1,6 @@
 // Cloudflare Pages Function. Never include secrets or customer data in logs.
 const TO = 'malcom@data-bi.app';
-const LEGAL_VERSION = '2026-12-28-borrador-7';
+import {LEGAL_VERSION,isProductionHost,readLegalRelease} from '../_shared/legal-release.js';
 const TERMS_STATEMENT = 'He leído y acepto los Términos y condiciones de uso del sitio.';
 const PRIVACY_STATEMENT = 'He leído la Política de privacidad y autorizo el tratamiento de mis datos para responder a esta solicitud, gestionar el contacto y verificar que no sea automatizado.';
 const FROM = 'solicitudes@contact.data-bi.app';
@@ -14,18 +14,20 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
  status, headers: {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}
 });
 const fail = (status, message) => json({ok:false,message},status);
-const configured = env => Boolean(env.CONTACT_EMAIL_TOKEN && env.CONTACT_ACCOUNT_ID && env.TURNSTILE_SECRET_KEY && env.TURNSTILE_SITE_KEY && env.CONSENT_AUDIT && env.LEGAL_READY === LEGAL_VERSION);
-const allowedHost = host => host === 'data-bi.app' || host === 'www.data-bi.app';
+const configured = (env,host) => Boolean(env.CONTACT_EMAIL_TOKEN && env.CONTACT_ACCOUNT_ID && env.TURNSTILE_SECRET_KEY && env.TURNSTILE_SITE_KEY && env.CONSENT_AUDIT && readLegalRelease(env,host).ready);
+const allowedHost = isProductionHost;
 const field = (object,key,max) => typeof object[key] === 'string' && object[key].length <= max ? object[key].trim() : null;
 
-export function onRequestGet({env}) {
- return configured(env) ? json({siteKey:env.TURNSTILE_SITE_KEY}) : fail(503,'El envío directo todavía no está configurado.');
+export function onRequestGet({env,request}) {
+ const host = new URL(request.url).hostname;
+ if (!allowedHost(host)) return fail(403,'Solicitud no autorizada.');
+ return configured(env,host) ? json({siteKey:env.TURNSTILE_SITE_KEY}) : fail(503,'El envío directo todavía no está configurado.');
 }
 export async function onRequestPost({request,env}) {
  const url = new URL(request.url);
  if (!allowedHost(url.hostname) || request.headers.get('Origin') !== url.origin)
   return fail(403,'Solicitud no autorizada.');
- if (!configured(env)) return fail(503,'El servicio de contacto no está disponible. Escríbanos directamente.');
+ if (!configured(env,url.hostname)) return fail(503,'El servicio de contacto no está disponible. Escríbanos directamente.');
  if (!request.headers.get('Content-Type')?.startsWith('application/json'))
   return fail(415,'Formato de solicitud no válido.');
  if (Number(request.headers.get('Content-Length')) > 12000) return fail(413,'Solicitud demasiado extensa.');

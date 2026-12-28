@@ -1407,3 +1407,7 @@ body:has(#hero-motion:checked) .hero-instagram:hover {transform:none;}
 
 .market-illustration-note { color:#c0cad8; font-size:.78rem; margin:1rem 0 0; line-height:1.5; }
 #planes .price-note + .price-note {margin-top:.65rem;}
+
+#contact-form .contact-retry {display:block; width:max-content; max-width:100%; background:transparent; border:1px solid currentColor; border-radius:8px; padding:.55rem .85rem; color:var(--hero-copy); font:inherit; cursor:pointer; margin:0 0 .8rem;}
+#contact-form .contact-retry[hidden] {display:none;}
+#contact-form .contact-retry:focus-visible {outline:2px solid currentColor; outline-offset:3px;}

@@ -353,6 +353,7 @@ const interest = byId('interest');
 const mailStatus = byId('mail-status');
 const contactForm = byId('contact-form');
 const contactSubmit = byId('contact-submit');
+const contactRetry = byId('contact-retry');
 const contactEmail = byId('contact-email');
 const contactPhone = byId('contact-phone');
 const contactTerms = byId('contact-terms');
@@ -366,6 +367,7 @@ let sendingContact = false;
 const setContactStatus = (message, state = '') => {
   mailStatus.textContent = message;
   mailStatus.dataset.state = state;
+  if (state !== 'verification-error') contactRetry.hidden = true;
 };
 document.querySelectorAll('[data-plan]').forEach(link => link.addEventListener('click', () => {
   interest.value = link.dataset.plan;
@@ -398,6 +400,20 @@ function syncContact() {
 }
 contactTerms.addEventListener('change', syncContact);
 contactPrivacy.addEventListener('change', syncContact);
+contactRetry.addEventListener('click', () => {
+  if (!hasConsent() || sendingContact || contactInitializing) return;
+  contactRetry.hidden = true;
+  contactReady = false;
+  contactSubmit.disabled = true;
+  setContactStatus('Verificando la conexión…');
+  if (contactWidget !== undefined && window.turnstile) window.turnstile.reset(contactWidget);
+  else initContact();
+});
+function verificationProblem(message) {
+  contactReady = false; contactSubmit.disabled = true;
+  setContactStatus(message, 'verification-error');
+  contactRetry.hidden = !hasConsent();
+}
 async function initContact() {
   contactInitializing = true;
   try {
@@ -419,8 +435,8 @@ async function initContact() {
     contactWidget = window.turnstile.render('#contact-verification', {
       sitekey: config.siteKey, theme: 'auto', action: 'contact', appearance: 'interaction-only',
       callback: () => { contactReady = hasConsent(); contactSubmit.disabled = !contactReady || sendingContact; if (contactReady) setContactStatus('Su solicitud será enviada directamente a nuestro equipo.'); },
-      'expired-callback': () => { contactReady = false; contactSubmit.disabled = true; },
-      'error-callback': () => { contactReady = false; contactSubmit.disabled = true; setContactStatus('No fue posible verificar la conexión. Recargue la página o escríbanos directamente.', 'error'); }
+      'expired-callback': () => verificationProblem('La verificación de seguridad venció. Reintente sin perder los datos del formulario.'),
+      'error-callback': () => verificationProblem('No fue posible verificar la conexión. Puede reintentar o escribirnos directamente; sus datos siguen en el formulario.')
     });
   } catch {
     setContactStatus('El envío directo aún no está disponible. Puede escribirnos directamente a malcom@data-bi.app.', 'error');

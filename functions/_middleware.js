@@ -1,17 +1,12 @@
-// Legal contacts are runtime settings, never committed to public Git history.
-const legal = /^\/(?:terminos|privacidad)(?:\.html|\/)?$/;
-const safe = (value, limit) => typeof value === 'string' && value.trim().length > 0 && value.length <= limit ? value.trim() : '';
-export function readLegalContact(env) {
-  try {
-    const details = JSON.parse(env.LEGAL_CONTACT || '{}');
-    return {address: safe(details.address, 240), phone: safe(details.phone, 40)};
-  } catch { return {address:'',phone:''}; }
-}
+import {readLegalContact,readLegalRelease} from './_shared/legal-release.js';
+export {readLegalContact};
+const legal = /^\/(?:terminos|privacidad|cookies)(?:\.html|\/)?$/;
 export async function onRequest(context) {
-  const path = new URL(context.request.url).pathname;
+  const url = new URL(context.request.url);
+  const path = url.pathname;
   const result = await context.next();
   if (!legal.test(path) || !result.headers.get('Content-Type')?.includes('text/html')) return result;
-  const {address,phone} = readLegalContact(context.env);
+  const {ready,date,address,phone} = readLegalRelease(context.env,url.hostname);
   const headers = new Headers(result.headers);
   headers.set('Cache-Control','no-store');
   headers.set('X-Robots-Tag','noindex, noarchive, nosnippet');
@@ -22,7 +17,11 @@ export async function onRequest(context) {
   headers.set('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
   const response = new Response(result.body,{status:result.status,statusText:result.statusText,headers});
   const rewriter = new HTMLRewriter();
-  if (address) rewriter.on('[data-legal-address]',{element(e){e.setInnerContent(address);}});
-  if (phone) rewriter.on('[data-legal-phone]',{element(e){e.setInnerContent(phone);}});
+  if (ready && address) rewriter.on('[data-legal-address]',{element(e){e.setInnerContent(address);}});
+  if (ready && phone) rewriter.on('[data-legal-phone]',{element(e){e.setInnerContent(phone);}});
+  if (ready) {
+    rewriter.on('[data-legal-effective]',{element(e){e.setInnerContent('Vigente desde '+date);}});
+    rewriter.on('[data-legal-preview]',{element(e){e.remove();}});
+  }
   return rewriter.transform(response);
 }
