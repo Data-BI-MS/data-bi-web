@@ -1,8 +1,9 @@
 // Cloudflare Pages Function. Never include secrets or customer data in logs.
-import {gmailConfigured,sendContact,validReplyTo} from '../_shared/gmail.js';
+const TO = 'malcom@data-bi.app';
 import {LEGAL_VERSION,isProductionHost,readLegalRelease} from '../_shared/legal-release.js';
 const TERMS_STATEMENT = 'He leído y acepto los Términos y condiciones de uso del sitio.';
 const PRIVACY_STATEMENT = 'He leído la Política de privacidad y autorizo el tratamiento de mis datos para responder a esta solicitud, gestionar el contacto y verificar que no sea automatizado.';
+const FROM = 'solicitudes@contact.data-bi.app';
 const interests = new Map([
  ['Definir por dónde empezar', 'Definir por dónde empezar'],
  ['ERP + Knowledge', 'App Base'],
@@ -13,7 +14,7 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
  status, headers: {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}
 });
 const fail = (status, message) => json({ok:false,message},status);
-const configured = (env,host) => Boolean(gmailConfigured(env) && env.TURNSTILE_SECRET_KEY && env.TURNSTILE_SITE_KEY && env.CONSENT_AUDIT && readLegalRelease(env,host).ready);
+const configured = (env,host) => Boolean(env.CONTACT_EMAIL_TOKEN && env.CONTACT_ACCOUNT_ID && env.TURNSTILE_SECRET_KEY && env.TURNSTILE_SITE_KEY && env.CONSENT_AUDIT && readLegalRelease(env,host).ready);
 const allowedHost = isProductionHost;
 const field = (object,key,max) => typeof object[key] === 'string' && object[key].length <= max ? object[key].trim() : null;
 
@@ -41,7 +42,7 @@ export async function onRequestPost({request,env}) {
   phone = field(data,'phone',30), interest = field(data,'interest',100), challenge = field(data,'challenge',1500),
   token = field(data,'token',2048);
  if (data.website || !name || company === null || email === null || phone === null || challenge === null || !interests.has(interest) || (data.termsAccepted !== true || data.privacyAccepted !== true || data.termsVersion !== LEGAL_VERSION || data.privacyVersion !== LEGAL_VERSION) ||
-  (!email && !phone) || (email && !validReplyTo(email)) ||
+  (!email && !phone) || (email && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) ||
   (phone && (!/^[+\d\s().-]+$/.test(phone) || phone.replace(/\D/g,'').length < 7)) || !token)
   return fail(400,'Revise los datos obligatorios y el medio de contacto.');
  try {
@@ -69,7 +70,14 @@ export async function onRequestPost({request,env}) {
    'Interés: '+interests.get(interest),'Necesidad empresarial:\n'+(challenge || 'No indicada'),
    'Registro de aceptación: '+acceptanceId,'Términos y privacidad: aceptados · Versión '+LEGAL_VERSION,'Origen: '+url.hostname,'Fecha (UTC): '+acceptedAt
   ].join('\n\n');
-  if (!(await sendContact(env,message,email)))
+  const response = await fetch('https://api.cloudflare.com/client/v4/accounts/'+encodeURIComponent(env.CONTACT_ACCOUNT_ID)+'/email/sending/send', {
+    method:'POST',headers:{Authorization:'Bearer '+env.CONTACT_EMAIL_TOKEN,'Content-Type':'application/json'},
+    body:JSON.stringify({from:FROM,to:TO,subject:'DATA BI | Nueva solicitud comercial',text:message,...(email ? {reply_to:email} : {})})
+  });
+  const result = await response.json();
+  const outcome = result.result;
+  if (!response.ok || !result.success || !outcome ||
+      ![...(outcome.delivered || []),...(outcome.queued || [])].includes(TO))
    return fail(502,'No fue posible confirmar el envío. Intente nuevamente o escríbanos directamente.');
   return json({ok:true,acceptanceId});
  } catch { return fail(502,'No fue posible confirmar el envío. Intente nuevamente o escríbanos directamente.'); }
