@@ -15,14 +15,19 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
 });
 const fail = (status, message) => json({ok:false,message},status);
 const configured = env => Boolean(env.CONTACT_EMAIL_TOKEN && env.CONTACT_ACCOUNT_ID && env.TURNSTILE_SECRET_KEY && env.TURNSTILE_SITE_KEY && env.CONSENT_AUDIT && env.LEGAL_READY === LEGAL_VERSION);
-const allowedHost = host => host === 'data-bi.app' || host === 'www.data-bi.app';
+const allowedHost = host => host === 'qa-consent-20261228.data-bi-web.pages.dev';
 const field = (object,key,max) => typeof object[key] === 'string' && object[key].length <= max ? object[key].trim() : null;
 
-export function onRequestGet({env}) {
+function qaEnv(env) { try { const setting=JSON.parse(env.QA_CONTACT_SETTINGS); return {...env, CONTACT_EMAIL_TOKEN:setting.token, CONSENT_AUDIT:env.QA_AUDIT, LEGAL_READY:LEGAL_VERSION, qaKey:setting.key}; } catch { return {}; } }
+export function onRequestGet({env,request}) {
+ env=qaEnv(env);
+ if (!allowedHost(new URL(request.url).hostname)) return fail(403,'QA host required');
  return configured(env) ? json({siteKey:env.TURNSTILE_SITE_KEY}) : fail(503,'El envío directo todavía no está configurado.');
 }
 export async function onRequestPost({request,env}) {
  const url = new URL(request.url);
+ env=qaEnv(env);
+ if (!env.qaKey || request.headers.get('X-QA-Key') !== env.qaKey) return fail(403,'QA access required');
  if (!allowedHost(url.hostname) || request.headers.get('Origin') !== url.origin)
   return fail(403,'Solicitud no autorizada.');
  if (!configured(env)) return fail(503,'El servicio de contacto no está disponible. Escríbanos directamente.');
@@ -36,6 +41,7 @@ export async function onRequestPost({request,env}) {
   data = JSON.parse(raw);
  } catch { return fail(400,'Solicitud no válida.'); }
  if (!data || typeof data !== 'object' || Array.isArray(data)) return fail(400,'Solicitud no válida.');
+ if (data.name !== 'PRUEBA QA FICTICIA' || data.company !== '' || data.email !== 'prueba@example.com' || data.phone !== '' || data.challenge !== '' || data.interest !== 'ERP + Knowledge') return fail(400,'Only fixed synthetic data accepted');
  const name = field(data,'name',100), company = field(data,'company',120), email = field(data,'email',150),
   phone = field(data,'phone',30), interest = field(data,'interest',100), challenge = field(data,'challenge',1500),
   token = field(data,'token',2048);
@@ -51,7 +57,7 @@ export async function onRequestPost({request,env}) {
   const verification = await verify.json();
   if (!verify.ok || !verification.success || verification.action !== 'contact' || verification.hostname !== url.hostname)
    return fail(403,'No fue posible verificar su solicitud. Intente nuevamente.');
-  const acceptanceId = crypto.randomUUID();
+  const acceptanceId = 'QA-20261228-ONE-TEST';
   const acceptedAt = new Date().toISOString();
   // Record each verified acceptance before sending the commercial message.
   // No IP, user-agent, company, free text, or duplicated contact channel.
@@ -70,7 +76,7 @@ export async function onRequestPost({request,env}) {
   ].join('\n\n');
   const response = await fetch('https://api.cloudflare.com/client/v4/accounts/'+encodeURIComponent(env.CONTACT_ACCOUNT_ID)+'/email/sending/send', {
     method:'POST',headers:{Authorization:'Bearer '+env.CONTACT_EMAIL_TOKEN,'Content-Type':'application/json'},
-    body:JSON.stringify({from:FROM,to:TO,subject:'DATA BI | Nueva solicitud comercial',text:message,...(email ? {reply_to:email} : {})})
+    body:JSON.stringify({from:FROM,to:TO,subject:'DATA BI | PRUEBA QA FICTICIA (sin cliente)',text:message,...(email ? {reply_to:email} : {})})
   });
   const result = await response.json();
   const outcome = result.result;
