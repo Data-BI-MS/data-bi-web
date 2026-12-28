@@ -21,13 +21,30 @@ async function verify(token){
  const response=await fetch('/api/contact',{cache:'no-store'});
  const config=await response.json();
  if(!response.ok||!config.siteKey)return fail('CONFIG');
- result.textContent='';start.hidden=false;
+ result.textContent='Prueba 6 · Lista para iniciar';start.hidden=false;
  start.onclick=()=>{
  start.hidden=true;result.textContent='Verificando el navegador…';
  const script=document.createElement('script');
- script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
- script.onerror=()=>fail('CARGA');
- script.onload=()=>{try{window.turnstile.ready(()=>{try{window.turnstile.render('#widget',{sitekey:config.siteKey,action:'contact',theme:'dark',size:'flexible',retry:'never',callback:verify,'error-callback':code=>{fail(code);return true},'expired-callback':()=>fail('EXPIRADO')})}catch{fail('WIDGET')}})}catch{fail('CARGA')}};
+ let loaded=false;
+ const timer=setTimeout(()=>fail(loaded?'INICIO':'TIEMPO DE DESCARGA'),20000);
+ document.addEventListener('securitypolicyviolation',event=>{
+   if(event.blockedURI.includes('challenges.cloudflare.com'))fail('POLÍTICA DE SEGURIDAD');
+ });
+ window.onTurnstileLoad=()=>{
+  clearTimeout(timer);
+  if(done)return;
+  if(typeof window.turnstile?.render!=='function')return fail('API');
+  try{
+   window.turnstile.render('#widget',{
+    sitekey:config.siteKey,action:'contact',theme:'dark',size:'flexible',retry:'never',
+    callback:verify,'error-callback':code=>{fail(code);return true},
+    'expired-callback':()=>fail('EXPIRADO'),'timeout-callback':()=>fail('TIEMPO AGOTADO')
+   });
+  }catch(e){fail('WIDGET '+(String(e.message).match(/\b\d{6}\b/)?.[0]||''))}
+ };
+ script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad';
+ script.onload=()=>{loaded=true};
+ script.onerror=()=>{clearTimeout(timer);fail(navigator.onLine?'DESCARGA':'SIN CONEXIÓN')};
  document.head.append(script);
  };
 })().catch(()=>fail('CONFIG'));
