@@ -349,22 +349,144 @@ byId('copy-guide').addEventListener('click', async () => {
   }
 });
 
-const address = document.querySelector('.mail-address');
-const mailCopy = byId('mail-copy');
-const mailCompose = byId('mail-compose');
-const defaultMail = mailCompose.href;
-document.querySelectorAll('a[href="#demo"]').forEach(link => link.addEventListener('click', () => {
-  mailCompose.href = link.dataset.plan ? address.href + '?subject=' + encodeURIComponent('Consulta sobre ' + link.dataset.plan) : defaultMail;
+const interest = byId('interest');
+const mailStatus = byId('mail-status');
+const contactForm = byId('contact-form');
+const contactSubmit = byId('contact-submit');
+const contactRetry = byId('contact-retry');
+const contactEmail = byId('contact-email');
+const contactPhone = byId('contact-phone');
+const contactTerms = byId('contact-terms');
+const contactPrivacy = byId('contact-privacy');
+const previewContact = location.hostname.endsWith('.pages.dev');
+const hasConsent = () => contactTerms.checked && contactPrivacy.checked;
+let contactWidget;
+let contactInitializing = false;
+let contactReady = false;
+let sendingContact = false;
+const setContactStatus = (message, state = '') => {
+  mailStatus.textContent = message;
+  mailStatus.dataset.state = state;
+  if (state !== 'verification-error') contactRetry.hidden = true;
+};
+document.querySelectorAll('[data-plan]').forEach(link => link.addEventListener('click', () => {
+  interest.value = link.dataset.plan;
 }));
-mailCopy.hidden = false;
-mailCopy.addEventListener('click', async () => {
-  const feedback = byId('mail-feedback');
+function validateChannel() {
+  contactEmail.setCustomValidity(!contactEmail.value.trim() && !contactPhone.value.trim()
+    ? 'Indique un correo electrónico o un teléfono de contacto.' : '');
+}
+contactEmail.addEventListener('input', validateChannel);
+contactPhone.addEventListener('input', validateChannel);
+function syncContact() {
+  if (!hasConsent()) {
+    contactReady = false;
+    contactSubmit.disabled = true;
+    if (contactWidget !== undefined && window.turnstile) {
+      window.turnstile.remove(contactWidget);
+      contactWidget = undefined;
+    }
+    setContactStatus('Marque ambas casillas para habilitar la verificación de seguridad.');
+    return;
+  }
+  if (previewContact) {
+    contactReady = true;
+    contactSubmit.disabled = false;
+    setContactStatus('Vista previa: use datos ficticios. No se envía ni se registra información personal.');
+    return;
+  }
+  if (contactWidget !== undefined || contactInitializing) return;
+  initContact();
+}
+contactTerms.addEventListener('change', syncContact);
+contactPrivacy.addEventListener('change', syncContact);
+contactRetry.addEventListener('click', () => {
+  if (!hasConsent() || sendingContact || contactInitializing) return;
+  contactRetry.hidden = true;
+  contactReady = false;
+  contactSubmit.disabled = true;
+  setContactStatus('Verificando la conexión…');
+  if (contactWidget !== undefined && window.turnstile) window.turnstile.reset(contactWidget);
+  else initContact();
+});
+function verificationProblem(message) {
+  contactReady = false; contactSubmit.disabled = true;
+  setContactStatus(message, 'verification-error');
+  contactRetry.hidden = !hasConsent();
+}
+async function initContact() {
+  contactInitializing = true;
   try {
-    await navigator.clipboard.writeText(address.textContent.trim());
-    feedback.textContent = 'Dirección copiada.';
+    const response = await fetch('/api/contact', { cache: 'no-store' });
+    const config = await response.json();
+    if (!response.ok || !config.siteKey) throw Error('not configured');
+    if (!hasConsent()) return;
+    if (!window.turnstile) {
+      await new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.append(script);
+      });
+    }
+    if (!hasConsent()) return;
+    contactWidget = window.turnstile.render('#contact-verification', {
+      sitekey: config.siteKey, theme: 'auto', action: 'contact', appearance: 'interaction-only',
+      callback: () => { contactReady = hasConsent(); contactSubmit.disabled = !contactReady || sendingContact; if (contactReady) setContactStatus('Su solicitud será enviada directamente a nuestro equipo.'); },
+      'expired-callback': () => verificationProblem('La verificación de seguridad venció. Reintente sin perder los datos del formulario.'),
+      'error-callback': () => verificationProblem('No fue posible verificar la conexión. Puede reintentar o escribirnos directamente; sus datos siguen en el formulario.')
+    });
   } catch {
-    const selection = window.getSelection();
-    selection?.selectAllChildren(address);
-    feedback.textContent = 'Copie la dirección seleccionada desde su dispositivo.';
+    setContactStatus('El envío directo aún no está disponible. Puede escribirnos directamente a malcom@data-bi.app.', 'error');
+  } finally {
+    contactInitializing = false;
+  }
+}
+contactForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  validateChannel();
+  if (!contactForm.reportValidity() || !hasConsent() || !contactReady || sendingContact) return;
+  if (previewContact) {
+    contactForm.reset(); syncContact();
+    setContactStatus('Prueba completada. No se enviaron ni guardaron datos.', 'success');
+    return;
+  }
+  sendingContact = true;
+  contactSubmit.disabled = true;
+  contactForm.setAttribute('aria-busy', 'true');
+  const fields = new FormData(contactForm);
+  const data = Object.fromEntries(fields);
+  data.termsAccepted = contactTerms.checked;
+  data.privacyAccepted = contactPrivacy.checked;
+  data.token = window.turnstile.getResponse(contactWidget);
+  delete data['cf-turnstile-response'];
+  setContactStatus('Enviando su solicitud…');
+  try {
+    const response = await fetch('/api/contact', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)
+    });
+    const result = await response.json();
+    if (!response.ok || result.ok !== true) {
+      setContactStatus(result.message || 'No fue posible enviar su solicitud. Intente nuevamente.', 'error');
+      return;
+    }
+    contactForm.reset();
+    contactEmail.setCustomValidity('');
+    setContactStatus('Solicitud enviada correctamente. Gracias por contactarnos; nuestro equipo se comunicará con usted.', 'success');
+  } catch {
+    setContactStatus('No pudimos confirmar el envío. Conserve sus datos e intente de nuevo o escríbanos directamente.', 'error');
+  } finally {
+    sendingContact = false;
+    contactReady = false;
+    contactSubmit.disabled = true;
+    contactForm.removeAttribute('aria-busy');
+    if (contactWidget !== undefined && window.turnstile) {
+      window.turnstile.remove(contactWidget);
+      contactWidget = undefined;
+    }
+    if (hasConsent()) syncContact();
   }
 });
+syncContact();

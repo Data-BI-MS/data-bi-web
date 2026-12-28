@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import {readLegalContact,onRequest} from '../functions/_middleware.js';
 import {readLegalRelease,LEGAL_VERSION} from '../functions/_shared/legal-release.js';
-const settings={LEGAL_CONTACT:JSON.stringify({address:'Dirección de prueba <script>',phone:'000 000 0000',nit:'DEMO'})};
+const settings={LEGAL_CONTACT:JSON.stringify({address:'Dirección de prueba <script>',phone:'000 000 0000',nit:'DEMO'}),LEGAL_READY:LEGAL_VERSION,LEGAL_EFFECTIVE_DATE:'2026-01-01'};
 assert.deepEqual(readLegalContact(settings),{address:'Dirección de prueba <script>',phone:'000 000 0000'});
 assert.deepEqual(readLegalContact({LEGAL_CONTACT:'invalid'}),{address:'',phone:''});
 assert.equal(readLegalRelease(settings,'data-bi.app').ready,true);
 assert.equal(readLegalRelease(settings,'example.invalid').ready,false);
-assert.equal(readLegalRelease({...settings,LEGAL_CONTACT:''},'data-bi.app').ready,false);
+assert.equal(readLegalRelease({...settings,LEGAL_EFFECTIVE_DATE:'2026-02-31'},'data-bi.app').ready,false);
 const handlers=new Map();
 globalThis.HTMLRewriter=class { on(selector,handler){handlers.set(selector,handler);return this;} transform(result){return result;} };
 const makeContext=(path,host='data-bi.app',env=settings)=>({request:new Request('https://'+host+path),env,next:async()=>new Response('<html></html>',{headers:{'Content-Type':'text/html'}})});
@@ -19,11 +19,11 @@ handlers.get('[data-legal-address]').element({setInnerContent:(content,options)=
 assert.equal(inserted.content,'Dirección de prueba <script>');
 assert.equal(inserted.options,undefined);
 handlers.get('[data-legal-effective]').element({setInnerContent:(content)=>inserted={content}});
-assert.equal(inserted.content,'Vigente desde 2026-12-28');
+assert.equal(inserted.content,'Vigente desde 2026-01-01');
 handlers.clear();
 await onRequest(makeContext('/privacidad','preview.example'));
 assert.equal(handlers.size,0);
-await onRequest(makeContext('/privacidad','data-bi.app',{...settings,LEGAL_CONTACT:''}));
+await onRequest(makeContext('/privacidad','data-bi.app',{...settings,LEGAL_READY:''}));
 assert.equal(handlers.size,0);
 await onRequest(makeContext('/cookies'));
 assert.equal(handlers.size,4);

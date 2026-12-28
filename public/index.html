@@ -287,7 +287,7 @@
             <h3>App Base</h3>
             <p>Organice y controle su operación diaria.</p>
             <div class="price"><span>Desde</span><strong>$468.900</strong> COP / mes</div>
-            <a class="button plan-link" href="#demo" data-plan="Plan Base">Consultar Plan Base</a>
+            <a class="button plan-link" href="#demo" data-plan="ERP + Knowledge">Consultar Plan Base</a>
             <div class="plan-details">
               <ul class="compare-features">
                 <li><div><strong>Gestión operativa y reportes:</strong> <span>ERP con reportes incluidos.</span></div></li>
@@ -301,7 +301,7 @@
             <h3>App + Power BI</h3>
             <p>Conecte su operación con la gestión estratégica.</p>
             <div class="price"><span>Desde</span><strong>$973.500</strong> COP / mes</div>
-            <a class="button plan-link" href="#demo" data-plan="App + Power BI">Consultar App + Power BI</a>
+            <a class="button plan-link" href="#demo" data-plan="ERP + Power BI">Consultar App + Power BI</a>
             <div class="plan-details">
               <p class="plan-includes"><span aria-hidden="true">✦</span> Todo lo que incluye el plan App Base y además:</p>
               <ul class="compare-features">
@@ -368,16 +368,54 @@
           <p>Cuéntenos qué necesita resolver. Le ayudaremos a identificar la solución adecuada, los primeros pasos y cómo medir su valor.</p>
           <div class="future-object future-orbit ornament-contact" aria-hidden="true"><span class="future-float"><i></i><i></i><i></i><b></b></span></div>
         </div>
-        <aside class="direct-mail" aria-label="Contacto por correo">
-          <h3>Escríbanos por correo</h3>
-          <a class="mail-address" href="mailto:malcom@data-bi.app">malcom@data-bi.app</a>
-          <div class="mail-actions">
-            <a class="button mint" id="mail-compose" href="mailto:malcom@data-bi.app?subject=Consulta%20sobre%20DATA%20BI"><img src="assets/mail.svg" alt="">Escribir correo</a>
-            <button type="button" id="mail-copy" hidden>Copiar dirección</button>
+        <form id="contact-form" method="post" action="/api/contact">
+          <p class="contact-form-intro">Complete sus datos y nuestro equipo se pondrá en contacto con usted.</p>
+          <div class="contact-fields">
+            <div>
+              <label for="contact-name">Nombre <span>*</span></label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Cómo podemos llamarle">
+            </div>
+            <div>
+              <label for="contact-company">Empresa <span>(opcional)</span></label>
+              <input id="contact-company" name="company" type="text" autocomplete="organization" maxlength="120" placeholder="Nombre de la empresa">
+            </div>
+            <div>
+              <label for="contact-email">Correo electrónico</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="150" placeholder="nombre@empresa.com" aria-describedby="contact-channel-hint">
+            </div>
+            <div>
+              <label for="contact-phone">Teléfono</label>
+              <input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+57 300 000 0000" aria-describedby="contact-channel-hint">
+            </div>
           </div>
-          <span role="status" id="mail-feedback"></span>
-          <p>Al enviarnos su mensaje, autoriza a DATA BI a usar su correo y los datos que incluya para responder a su consulta. Consulte sus derechos en la <a href="/privacidad.html">Política de privacidad</a>.</p>
-        </aside>
+          <p id="contact-channel-hint" class="contact-hint">Indique un medio de contacto: correo electrónico o teléfono. No es necesario proporcionar ambos.</p>
+          <label for="interest">Me interesa <span>*</span></label>
+          <div class="select-wrap">
+            <select id="interest" name="interest" required>
+              <option>Definir por dónde empezar</option>
+              <option value="ERP + Knowledge">App Base</option>
+              <option value="ERP + Power BI">App + Power BI</option>
+              <option>Solución a la medida</option>
+            </select>
+          </div>
+          <label for="challenge">¿Qué le gustaría resolver? <span>(opcional)</span></label>
+          <textarea id="challenge" name="challenge" rows="4" maxlength="1500" placeholder="Describa brevemente su necesidad empresarial. No incluya datos sensibles ni información de terceros."></textarea>
+          <div class="contact-trap" aria-hidden="true"><label for="contact-website">Deje este campo vacío</label><input id="contact-website" name="website" tabindex="-1" autocomplete="off"></div>
+          <fieldset class="contact-legal">
+            <legend>Autorizaciones obligatorias</legend>
+            <label class="contact-consent"><input id="contact-terms" type="checkbox" name="termsAccepted" required><span>He leído y acepto los <a href="/terminos.html" target="_blank" rel="noopener noreferrer">Términos y condiciones</a> de uso del sitio.</span></label>
+            <label class="contact-consent"><input id="contact-privacy" type="checkbox" name="privacyAccepted" required><span>He leído la <a href="/privacidad.html" target="_blank" rel="noopener noreferrer">Política de privacidad</a> y autorizo el tratamiento de mis datos para responder a esta solicitud, gestionar el contacto y verificar que no sea automatizado.</span></label>
+            <p class="contact-hint">No solicitamos autorización para publicidad. Para conocer, corregir, eliminar sus datos o revocar su autorización, escríbanos a <a href="mailto:malcom@data-bi.app">malcom@data-bi.app</a>. Consulte nuestra <a href="/cookies.html" target="_blank" rel="noopener noreferrer">Política de cookies</a>.</p>
+          </fieldset>
+          <input type="hidden" name="termsVersion" value="2026-12-28-v1">
+          <input type="hidden" name="privacyVersion" value="2026-12-28-v1">
+          <div id="contact-verification"></div>
+          <button type="button" id="contact-retry" class="contact-retry" hidden>Reintentar verificación</button>
+          <button class="button mint" id="contact-submit" type="submit" disabled><img src="assets/mail.svg" alt="">Enviar solicitud</button>
+          <p class="email-instruction" id="mail-status" role="status" aria-live="polite">Marque ambas casillas para habilitar la verificación de seguridad.</p>
+          <noscript><p>Active JavaScript para enviar su solicitud desde la página.</p></noscript>
+          <a href="mailto:malcom@data-bi.app" class="mail">malcom@data-bi.app</a>
+        </form>
       </div>
     </section>
   </main>

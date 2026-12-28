@@ -1411,12 +1411,3 @@ body:has(#hero-motion:checked) .hero-instagram:hover {transform:none;}
 #contact-form .contact-retry {display:block; width:max-content; max-width:100%; background:transparent; border:1px solid currentColor; border-radius:8px; padding:.55rem .85rem; color:var(--hero-copy); font:inherit; cursor:pointer; margin:0 0 .8rem;}
 #contact-form .contact-retry[hidden] {display:none;}
 #contact-form .contact-retry:focus-visible {outline:2px solid currentColor; outline-offset:3px;}
-
-.direct-mail{min-width:0;border:1px solid #ffffff36;background:#ffffff08;padding:clamp(1.2rem,3vw,2.35rem);border-radius:20px;color:white}
-.direct-mail h3{font-size:1.08rem;color:#e7cb86;margin:0 0 .45rem}
-.direct-mail .mail-address{display:inline-block;font-size:clamp(1.16rem,2.25vw,1.9rem);font-weight:650;color:white;overflow-wrap:anywhere}
-.mail-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin:1.5rem 0 .8rem}
-#mail-copy{color:#f2d899;background:none;border:0;padding:.6rem 0;cursor:pointer;font:inherit;text-decoration:underline;text-underline-offset:4px}
-#mail-feedback{font-size:.92rem;color:#f2d899}
-.direct-mail p{color:#dbe1eb;font-size:.9rem;line-height:1.6;margin:.75rem 0 0}
-.direct-mail p a{color:white;text-decoration:underline;text-underline-offset:3px}
