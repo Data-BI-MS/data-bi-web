@@ -20,6 +20,13 @@
     } catch { return false; }
   }
   const opts = '; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+  // When the form enters the viewport, keep the notice in the page flow below it.
+  const form = document.getElementById('contact-form');
+  if (form && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      notice.classList.toggle('below-contact', entry.isIntersecting || entry.boundingClientRect.top < 0);
+    }).observe(form);
+  }
   const show = () => { notice.hidden = false; };
   const close = () => { notice.hidden = true; };
   save.addEventListener('click', () => {
